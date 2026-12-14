@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Style Studio | About</title>
+
+    <style>
+
+        /* ================= RESET ================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f8f8f8;
+            color: #222;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            width: 100%;
+            height: 72px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            padding: 0 4%;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
+        }
+
+        /* ================= LOGO ================= */
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #222;
+            white-space: nowrap;
+            margin-right: 75px;
+        }
+
+        .logo span {
+            color: #e83f68;
+        }
+
+        /* ================= MENU ================= */
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 27px;
+            flex: 1;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #222;
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #e83f68;
+        }
+
+        nav a.active {
+            color: #e83f68;
+        }
+
+        /* ================= SEARCH ================= */
+
+        .search-box {
+            width: 160px;
+            margin-right: 18px;
+        }
+
+        .search-box input {
+            width: 100%;
+            height: 32px;
+            border: none;
+            outline: none;
+            background: #f5f5f5;
+            border-radius: 4px;
+            padding: 0 12px;
+            font-size: 11px;
+        }
+
+        .search-box input::placeholder {
+            color: #999;
+        }
+
+        /* ================= BUTTONS ================= */
+
+        .buttons {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .register-btn {
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: 0.3s;
+            color: white;
+            background: #e83f68;
+            border: 1px solid #e83f68;
+        }
+
+        .register-btn:hover {
+            background: #d52f58;
+        }
+
+        /* ================= CART ================= */
+
+        .cart-btn {
+            position: relative;
+            text-decoration: none;
+            color: #333;
+            font-size: 21px;
+            margin-left: 5px;
+        }
+
+        .cart-btn span {
+            position: absolute;
+            top: -8px;
+            right: -9px;
+            width: 17px;
+            height: 17px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #e83f68;
+            color: white;
+            font-size: 10px;
+        }
+
+        /* ================= ABOUT PAGE ================= */
+
+        .about {
+            min-height: 100vh;
+            padding-top: 72px;
+            background: white;
+        }
+
+        /* ================= ABOUT HERO ================= */
+
+        .about-hero {
+            height: 320px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            color: white;
+
+            background-image:
+                linear-gradient(
+                    rgba(0,0,0,0.55),
+                    rgba(0,0,0,0.55)
+                ),
+                url(
+                    "https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=2000&q=90"
+                );
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* ABOUT TITLE */
+
+        .about-hero h1 {
+            position: relative;
+            z-index: 2;
+            font-size: 50px;
+            letter-spacing: 2px;
+        }
+
+        /* ================= ABOUT CONTENT ================= */
+
+        .about-content {
+            max-width: 1100px;
+            margin: auto;
+            padding: 60px 30px;
+        }
+
+        .about-content h2 {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: #e83f68;
+        }
+
+        .about-content p {
+            text-align: center;
+            max-width: 850px;
+            margin: 0 auto 20px;
+            line-height: 1.8;
+            font-size: 16px;
+            color: #555;
+        }
+
+        /* ================= ABOUT CARDS ================= */
+
+        .about-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .about-card {
+            padding: 30px 25px;
+            text-align: center;
+            background: #fafafa;
+            border-radius: 8px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        }
+
+        .about-card h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #e83f68;
+        }
+
+        .about-card p {
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 0;
+            color: #666;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 13px;
+        }
+
+        /* ================= TABLET ================= */
+
+        @media screen and (max-width: 1100px) {
+
+            .logo {
+                margin-right: 30px;
+            }
+
+            nav {
+                gap: 15px;
+            }
+
+            .search-box {
+                width: 120px;
+            }
+        }
+
+        /* ================= MOBILE ================= */
+
+        @media screen and (max-width: 800px) {
+
+            .navbar {
+                height: auto;
+                min-height: 70px;
+                padding: 12px 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .logo {
+                width: 100%;
+                text-align: center;
+                margin: 0 0 10px 0;
+            }
+
+            nav {
+                width: 100%;
+                flex: none;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .search-box {
+                display: none;
+            }
+
+            .buttons {
+                margin-top: 10px;
+            }
+
+            .about {
+                padding-top: 150px;
+            }
+
+            .about-hero {
+                height: 260px;
+            }
+
+            .about-hero h1 {
+                font-size: 40px;
+            }
+
+            .about-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ================= SMALL MOBILE ================= */
+
+        @media screen and (max-width: 480px) {
+
+            nav {
+                gap: 8px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .register-btn {
+                padding: 7px 10px;
+                font-size: 11px;
+            }
+
+            .about-hero h1 {
+                font-size: 32px;
+            }
+
+            .about-content {
+                padding: 40px 20px;
+            }
+
+            .about-content h2 {
+                font-size: 27px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            <span>Style</span> Studio
+        </div>
+
+        <nav>
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="about.html" class="active">
+                About
+            </a>
+
+            <a href="collection.html">
+                Collection
+            </a>
+
+            <a href="contact.html">
+                Contact
+            </a>
+
+        </nav>
+
+        <div class="buttons">
+
+            <a href="register.html" class="register-btn">
+                Register
+            </a>
+
+            <a href="login.html" class="register-btn">
+                Login
+            </a>
+
+        </div>
+
+    </header>
+
+    <!-- ================= ABOUT ================= -->
+
+    <main class="about">
+
+        <!-- ABOUT BANNER -->
+
+        <section class="about-hero">
+
+            <h1>
+                ABOUT STYLE STUDIO
+            </h1>
+
+        </section>
+
+        <!-- ABOUT INFORMATION -->
+
+        <section class="about-content">
+
+            <h2>
+                Welcome to Style Studio
+            </h2>
+
+            <p>
+                Style Studio is your destination for modern,
+                stylish and confident fashion. We bring together
+                different fashion styles for men and women in
+                one place.
+            </p>
+
+            <p>
+                Our collection is designed for people who love
+                fashion, comfort and individuality. From
+                everyday outfits to special occasions, Style
+                Studio helps you discover a style that feels
+                truly yours.
+            </p>
+
+            <!-- ABOUT CARDS -->
+
+            <div class="about-cards">
+
+                <div class="about-card">
+
+                    <h3>
+                        Our Mission
+                    </h3>
+
+                    <p>
+                        Our mission is to make fashion simple,
+                        accessible and enjoyable for everyone.
+                        We want every customer to feel confident
+                        in what they wear.
+                    </p>
+
+                </div>
+
+                <div class="about-card">
+
+                    <h3>
+                        Our Collection
+                    </h3>
+
+                    <p>
+                        We offer a wide range of men's and women's
+                        clothing including casual wear, formal
+                        wear, party wear, traditional outfits and
+                        more.
+                    </p>
+
+                </div>
+
+                <div class="about-card">
+
+                    <h3>
+                        Our Style
+                    </h3>
+
+                    <p>
+                        We believe your clothes should express
+                        your personality. Choose your look,
+                        express yourself and wear your confidence.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

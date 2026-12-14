@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Women's Collection | Style Studio</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f8f8f8;color:#292929}
+nav{background:#fff;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;box-shadow:0 2px 8px #ddd}
+.logo{font-size:25px;font-weight:bold;color:#ff3f6c}
+nav a{color:#333;text-decoration:none;margin:0 8px}
+nav a:hover{color:#ff3f6c}
+header{text-align:center;padding:30px 15px 20px}
+header h1{font-size:34px;margin-bottom:10px}
+header p{color:#777}
+.category-title{text-align:center;margin:12px 0}
+.categories{display:flex;gap:12px;overflow-x:auto;padding:15px 4% 22px;scrollbar-width:thin}
+.categories a{flex:0 0 180px;text-align:center;text-decoration:none;color:#292929;background:white;border:1px solid #e3e3e3;border-radius:10px;padding:18px 12px;font-weight:bold}
+.categories a:hover{background:#ff3f6c;color:white;border-color:#ff3f6c}
+.collections{max-width:1400px;margin:auto;padding:10px 4% 40px}
+.collection-group{margin:20px 0 45px;scroll-margin-top:15px}
+.collection-group h2{font-size:30px;margin-bottom:20px}
+.collection-group h2 span{color:#ff3f6c}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.product{background:white;border:1px solid #e6e6e6;border-radius:12px;overflow:hidden;transition:.25s}
+.product:hover{transform:translateY(-4px);box-shadow:0 6px 18px #ddd}
+.product img{display:block;width:100%;height:260px;object-fit:cover;background:#eee}
+.info{padding:16px}
+.info h3{font-size:18px;margin-bottom:8px}
+.price{color:#ff3f6c;font-weight:bold;font-size:19px;margin-bottom:14px}
+.back{display:inline-block;margin-top:18px;color:#ff3f6c;text-decoration:none}
+footer{text-align:center;background:white;padding:24px;color:#777}
+body:has(.collection-group:target) .collection-group:not(:target){display:none}
+body:has(.collection-group:target) .collection-group:target{display:block}
+@media(max-width:1000px){.products{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){
+ nav{justify-content:center;text-align:center}
+ header h1{font-size:28px}
+ .products{grid-template-columns:1fr 1fr;gap:10px}
+ .product img{height:180px}
+ .info{padding:10px}
+ .info h3{font-size:15px}
+ .collection-group h2{font-size:24px}
+}
+
+
+/* Clickable product cards and product detail view */
+.product-link{display:block;text-decoration:none;color:#292929}
+.product-detail{display:none}
+.product-detail:target{display:flex;position:fixed;inset:0;width:100%;height:100%;background:rgba(0,0,0,.86);z-index:9999;justify-content:center;align-items:center;padding:20px;overflow-y:auto}
+.detail-box{background:#fff;width:900px;max-width:100%;display:flex;gap:30px;padding:28px;border-radius:12px;position:relative;align-items:center;max-height:95vh;overflow-y:auto}
+.detail-box img{width:50%;height:480px;object-fit:contain;background:#f5f5f5;border-radius:10px}
+.detail-info{flex:1}.detail-info h2{font-size:28px;margin-bottom:15px}.detail-price{color:#ff3f6c;font-size:25px;font-weight:bold;margin:16px 0}.detail-info h3{margin:22px 0 12px}
+.size-options{display:flex;gap:9px;flex-wrap:wrap}.size-options input{position:absolute;opacity:0;pointer-events:none}.size-options label{border:1px solid #aaa;padding:10px 14px;border-radius:6px;cursor:pointer}.size-options input:checked+label{background:#ff3f6c;color:#fff;border-color:#ff3f6c}
+.close-detail{position:absolute;top:10px;right:18px;font-size:32px;color:#333;text-decoration:none;line-height:1}
+body:has(.product-detail:target) .collection-group:not(:has(.product-detail:target)){display:none}
+@media(max-width:600px){.detail-box{flex-direction:column;gap:15px;padding:42px 18px 20px}.detail-box img{width:100%;height:280px}.detail-info h2{font-size:23px}}
+
+</style>
+</style>
+</head>
+<body>
+<nav>
+<div class="logo">STYLE STUDIO</div>
+<div>
+<a href="collection.html">Home</a>
+<a href="mens-collection.html">Men</a>
+<a href="womens-collection.html">Women</a>
+</div>
+</nav>
+<header>
+<h1>Women's Collection</h1>
+<p>Discover fashion that celebrates your style.</p>
+</header>
+<h2 class="category-title">Categories</h2>
+<div class="categories">
+<a href="#dresses">Gowns</a>
+<a href="#tops">Tops</a>
+<a href="#kurtis">Kurtis</a>
+<a href="#jeans">Jeans</a>
+<a href="#shirts">Shirts</a>
+</div>
+<main class="collections">
+<section class="collection-group" id="dresses">
+<h2>Women's <span>Gowns</span></h2>
+<div class="products">
+<a class="product-link" href="#dresses-1-floral-dress"><article class="product"><img alt="Floral dress" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXh5K7uVremh3pt4rElWS1W6C98tphpff2rWWLjGGi5g&amp;s=10"/><div class="info"><h3>Floral Dress</h3><p class="price">₹1,499</p></div></article></a>
+<a class="product-link" href="#dresses-2-party-dress"><article class="product"><img alt="Party dress" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUMdvNVYUsR1EcZlSepyDXpDHYovfQNjn6D0cEFdemTw&amp;s=10"/><div class="info"><h3>Party Dress</h3><p class="price">₹1,799</p></div></article></a>
+<a class="product-link" href="#dresses-3-summer-dress"><article class="product"><img alt="Summer dress" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkekfQmD8XBzh-bx_AA1LOHWUpbQer4NOMRhDz4tatwA&amp;s=10"/><div class="info"><h3>Summer Dress</h3><p class="price">₹1,299</p></div></article></a>
+<a class="product-link" href="#dresses-4-elegant-dress"><article class="product"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZp9M9yHSnZqhYoT1CSM1Bu1b46-ylTPuj-4CKPrdv2w&amp;s=10"/><div class="info"><h3>Elegant Dress</h3><p class="price">₹1,999</p></div></article></a>
+<a class="product-link" href="#dresses-5-ball-gown"><article class="product"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLKH4ph01lid-QUOaOB5JbV9MAycb5PCm1sL0-tD7ooA&amp;s=10"/><div class="info"><h3>Ball gown</h3><p class="price">₹1,499</p></div></article></a>
+<a class="product-link" href="#dresses-6-a-line-gown"><article class="product"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRx-ZJHZnQ0B_QtIklcDtNEvXqcv4jOaXe0PJK0T48DbA&amp;s=10"/><div class="info"><h3>A-line gown</h3><p class="price">₹1,499</p></div></article></a>
+<a class="product-link" href="#dresses-7-mermaid-gown"><article class="product"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAXEelT9mHTYfbwIeCPgwQ8eVmuq9KDLVYBH0NAsAIBQ&amp;s=10"/><div class="info"><h3>Mermaid gown</h3><p class="price">₹1,499</p></div></article></a>
+<a class="product-link" href="#dresses-8-bodycon"><article class="product"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQyjM4PsvxFf-hi9yL_tOytzhwpJ9L_UwZu7AhVX0dGg&amp;s=10"/><div class="info"><h3>Bodycon</h3><p class="price">₹1,499</p></div></article></a>
+<a class="product-link" href="#dresses-9-anarkali-gown"><article class="product"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvEi1t6iFzcn-sDMCA2QHFMzA3b3vHu1twUVSka0Acjw&amp;s=10"/><div class="info"><h3>Anarkali gown</h3><p class="price">₹1,499</p></div></article></a>
+<a class="product-link" href="#dresses-10-indo-western-gown"><article class="product"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAVMbPcobPWE4n4XUherWeWk3fXMfvvxtJv4nMkojCow&amp;s=10"/><div class="info"><h3>Indo-western gown</h3><p class="price">₹1,499</p></div></article></a>
+<a class="product-link" href="#dresses-11-off-shoulder-gown"><article class="product"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqRer6sAqvxeYcCd1Zbcg9eo2xxzcNSJ9XGBeuBRxmQw&amp;s=10"/><div class="info"><h3>off shoulder gown</h3><p class="price">₹1,499</p></div></article></a>
+<a class="product-link" href="#dresses-12-one-shoulder-gown"><article class="product"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREVQ6KyFMNKONHUB3X07Vcw-tjgDDlcvsgPp3HV7cbsA&amp;s=10"/><div class="info"><h3>One shoulder gown</h3><p class="price">₹1,499</p></div></article></a>
+</div>
+
+
+<div class="product-detail" id="dresses-1-floral-dress"><div class="detail-box"><a class="close-detail" href="#dresses">×</a><img alt="Floral dress" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXh5K7uVremh3pt4rElWS1W6C98tphpff2rWWLjGGi5g&amp;s=10"/><div class="detail-info"><h2>Floral Dress</h2><p>Floral Dress – stylish and comfortable wear.</p><p class="detail-price">₹1,499</p><h3>Select Size</h3><div class="size-options"><input id="dresses-1-floral-dress-size-xs" name="dresses-1-floral-dress-size" type="radio"/><label for="dresses-1-floral-dress-size-xs">XS</label><input id="dresses-1-floral-dress-size-s" name="dresses-1-floral-dress-size" type="radio"/><label for="dresses-1-floral-dress-size-s">S</label><input checked="checked" id="dresses-1-floral-dress-size-m" name="dresses-1-floral-dress-size" type="radio"/><label for="dresses-1-floral-dress-size-m">M</label><input id="dresses-1-floral-dress-size-l" name="dresses-1-floral-dress-size" type="radio"/><label for="dresses-1-floral-dress-size-l">L</label><input id="dresses-1-floral-dress-size-xl" name="dresses-1-floral-dress-size" type="radio"/><label for="dresses-1-floral-dress-size-xl">XL</label></div></div></div></div><div class="product-detail" id="dresses-2-party-dress"><div class="detail-box"><a class="close-detail" href="#dresses">×</a><img alt="Party dress" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUMdvNVYUsR1EcZlSepyDXpDHYovfQNjn6D0cEFdemTw&amp;s=10"/><div class="detail-info"><h2>Party Dress</h2><p>Party Dress – stylish and comfortable wear.</p><p class="detail-price">₹1,799</p><h3>Select Size</h3><div class="size-options"><input id="dresses-2-party-dress-size-xs" name="dresses-2-party-dress-size" type="radio"/><label for="dresses-2-party-dress-size-xs">XS</label><input id="dresses-2-party-dress-size-s" name="dresses-2-party-dress-size" type="radio"/><label for="dresses-2-party-dress-size-s">S</label><input checked="checked" id="dresses-2-party-dress-size-m" name="dresses-2-party-dress-size" type="radio"/><label for="dresses-2-party-dress-size-m">M</label><input id="dresses-2-party-dress-size-l" name="dresses-2-party-dress-size" type="radio"/><label for="dresses-2-party-dress-size-l">L</label><input id="dresses-2-party-dress-size-xl" name="dresses-2-party-dress-size" type="radio"/><label for="dresses-2-party-dress-size-xl">XL</label></div></div></div></div><div class="product-detail" id="dresses-3-summer-dress"><div class="detail-box"><a class="close-detail" href="#dresses">×</a><img alt="Summer dress" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkekfQmD8XBzh-bx_AA1LOHWUpbQer4NOMRhDz4tatwA&amp;s=10"/><div class="detail-info"><h2>Summer Dress</h2><p>Summer Dress – stylish and comfortable wear.</p><p class="detail-price">₹1,299</p><h3>Select Size</h3><div class="size-options"><input id="dresses-3-summer-dress-size-xs" name="dresses-3-summer-dress-size" type="radio"/><label for="dresses-3-summer-dress-size-xs">XS</label><input id="dresses-3-summer-dress-size-s" name="dresses-3-summer-dress-size" type="radio"/><label for="dresses-3-summer-dress-size-s">S</label><input checked="checked" id="dresses-3-summer-dress-size-m" name="dresses-3-summer-dress-size" type="radio"/><label for="dresses-3-summer-dress-size-m">M</label><input id="dresses-3-summer-dress-size-l" name="dresses-3-summer-dress-size" type="radio"/><label for="dresses-3-summer-dress-size-l">L</label><input id="dresses-3-summer-dress-size-xl" name="dresses-3-summer-dress-size" type="radio"/><label for="dresses-3-summer-dress-size-xl">XL</label></div></div></div></div><div class="product-detail" id="dresses-4-elegant-dress"><div class="detail-box"><a class="close-detail" href="#dresses">×</a><img alt="Elegant Dress" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZp9M9yHSnZqhYoT1CSM1Bu1b46-ylTPuj-4CKPrdv2w&amp;s=10"/><div class="detail-info"><h2>Elegant Dress</h2><p>Elegant Dress – stylish and comfortable wear.</p><p class="detail-price">₹1,999</p><h3>Select Size</h3><div class="size-options"><input id="dresses-4-elegant-dress-size-xs" name="dresses-4-elegant-dress-size" type="radio"/><label for="dresses-4-elegant-dress-size-xs">XS</label><input id="dresses-4-elegant-dress-size-s" name="dresses-4-elegant-dress-size" type="radio"/><label for="dresses-4-elegant-dress-size-s">S</label><input checked="checked" id="dresses-4-elegant-dress-size-m" name="dresses-4-elegant-dress-size" type="radio"/><label for="dresses-4-elegant-dress-size-m">M</label><input id="dresses-4-elegant-dress-size-l" name="dresses-4-elegant-dress-size" type="radio"/><label for="dresses-4-elegant-dress-size-l">L</label><input id="dresses-4-elegant-dress-size-xl" name="dresses-4-elegant-dress-size" type="radio"/><label for="dresses-4-elegant-dress-size-xl">XL</label></div></div></div></div><div class="product-detail" id="dresses-5-ball-gown"><div class="detail-box"><a class="close-detail" href="#dresses">×</a><img alt="Ball gown" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLKH4ph01lid-QUOaOB5JbV9MAycb5PCm1sL0-tD7ooA&amp;s=10"/><div class="detail-info"><h2>Ball gown</h2><p>Ball gown – stylish and comfortable wear.</p><p class="detail-price">₹1,499</p><h3>Select Size</h3><div class="size-options"><input id="dresses-5-ball-gown-size-xs" name="dresses-5-ball-gown-size" type="radio"/><label for="dresses-5-ball-gown-size-xs">XS</label><input id="dresses-5-ball-gown-size-s" name="dresses-5-ball-gown-size" type="radio"/><label for="dresses-5-ball-gown-size-s">S</label><input checked="checked" id="dresses-5-ball-gown-size-m" name="dresses-5-ball-gown-size" type="radio"/><label for="dresses-5-ball-gown-size-m">M</label><input id="dresses-5-ball-gown-size-l" name="dresses-5-ball-gown-size" type="radio"/><label for="dresses-5-ball-gown-size-l">L</label><input id="dresses-5-ball-gown-size-xl" name="dresses-5-ball-gown-size" type="radio"/><label for="dresses-5-ball-gown-size-xl">XL</label></div></div></div></div><div class="product-detail" id="dresses-6-a-line-gown"><div class="detail-box"><a class="close-detail" href="#dresses">×</a><img alt="A-line gown" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRx-ZJHZnQ0B_QtIklcDtNEvXqcv4jOaXe0PJK0T48DbA&amp;s=10"/><div class="detail-info"><h2>A-line gown</h2><p>A-line gown – stylish and comfortable wear.</p><p class="detail-price">₹1,499</p><h3>Select Size</h3><div class="size-options"><input id="dresses-6-a-line-gown-size-xs" name="dresses-6-a-line-gown-size" type="radio"/><label for="dresses-6-a-line-gown-size-xs">XS</label><input id="dresses-6-a-line-gown-size-s" name="dresses-6-a-line-gown-size" type="radio"/><label for="dresses-6-a-line-gown-size-s">S</label><input checked="checked" id="dresses-6-a-line-gown-size-m" name="dresses-6-a-line-gown-size" type="radio"/><label for="dresses-6-a-line-gown-size-m">M</label><input id="dresses-6-a-line-gown-size-l" name="dresses-6-a-line-gown-size" type="radio"/><label for="dresses-6-a-line-gown-size-l">L</label><input id="dresses-6-a-line-gown-size-xl" name="dresses-6-a-line-gown-size" type="radio"/><label for="dresses-6-a-line-gown-size-xl">XL</label></div></div></div></div><div class="product-detail" id="dresses-7-mermaid-gown"><div class="detail-box"><a class="close-detail" href="#dresses">×</a><img alt="Mermaid gown" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAXEelT9mHTYfbwIeCPgwQ8eVmuq9KDLVYBH0NAsAIBQ&amp;s=10"/><div class="detail-info"><h2>Mermaid gown</h2><p>Mermaid gown – stylish and comfortable wear.</p><p class="detail-price">₹1,499</p><h3>Select Size</h3><div class="size-options"><input id="dresses-7-mermaid-gown-size-xs" name="dresses-7-mermaid-gown-size" type="radio"/><label for="dresses-7-mermaid-gown-size-xs">XS</label><input id="dresses-7-mermaid-gown-size-s" name="dresses-7-mermaid-gown-size" type="radio"/><label for="dresses-7-mermaid-gown-size-s">S</label><input checked="checked" id="dresses-7-mermaid-gown-size-m" name="dresses-7-mermaid-gown-size" type="radio"/><label for="dresses-7-mermaid-gown-size-m">M</label><input id="dresses-7-mermaid-gown-size-l" name="dresses-7-mermaid-gown-size" type="radio"/><label for="dresses-7-mermaid-gown-size-l">L</label><input id="dresses-7-mermaid-gown-size-xl" name="dresses-7-mermaid-gown-size" type="radio"/><label for="dresses-7-mermaid-gown-size-xl">XL</label></div></div></div></div><div class="product-detail" id="dresses-8-bodycon"><div class="detail-box"><a class="close-detail" href="#dresses">×</a><img alt="Bodycon" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQyjM4PsvxFf-hi9yL_tOytzhwpJ9L_UwZu7AhVX0dGg&amp;s=10"/><div class="detail-info"><h2>Bodycon</h2><p>Bodycon – stylish and comfortable wear.</p><p class="detail-price">₹1,499</p><h3>Select Size</h3><div class="size-options"><input id="dresses-8-bodycon-size-xs" name="dresses-8-bodycon-size" type="radio"/><label for="dresses-8-bodycon-size-xs">XS</label><input id="dresses-8-bodycon-size-s" name="dresses-8-bodycon-size" type="radio"/><label for="dresses-8-bodycon-size-s">S</label><input checked="checked" id="dresses-8-bodycon-size-m" name="dresses-8-bodycon-size" type="radio"/><label for="dresses-8-bodycon-size-m">M</label><input id="dresses-8-bodycon-size-l" name="dresses-8-bodycon-size" type="radio"/><label for="dresses-8-bodycon-size-l">L</label><input id="dresses-8-bodycon-size-xl" name="dresses-8-bodycon-size" type="radio"/><label for="dresses-8-bodycon-size-xl">XL</label></div></div></div></div><div class="product-detail" id="dresses-9-anarkali-gown"><div class="detail-box"><a class="close-detail" href="#dresses">×</a><img alt="Anarkali gown" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvEi1t6iFzcn-sDMCA2QHFMzA3b3vHu1twUVSka0Acjw&amp;s=10"/><div class="detail-info"><h2>Anarkali gown</h2><p>Anarkali gown – stylish and comfortable wear.</p><p class="detail-price">₹1,499</p><h3>Select Size</h3><div class="size-options"><input id="dresses-9-anarkali-gown-size-xs" name="dresses-9-anarkali-gown-size" type="radio"/><label for="dresses-9-anarkali-gown-size-xs">XS</label><input id="dresses-9-anarkali-gown-size-s" name="dresses-9-anarkali-gown-size" type="radio"/><label for="dresses-9-anarkali-gown-size-s">S</label><input checked="checked" id="dresses-9-anarkali-gown-size-m" name="dresses-9-anarkali-gown-size" type="radio"/><label for="dresses-9-anarkali-gown-size-m">M</label><input id="dresses-9-anarkali-gown-size-l" name="dresses-9-anarkali-gown-size" type="radio"/><label for="dresses-9-anarkali-gown-size-l">L</label><input id="dresses-9-anarkali-gown-size-xl" name="dresses-9-anarkali-gown-size" type="radio"/><label for="dresses-9-anarkali-gown-size-xl">XL</label></div></div></div></div><div class="product-detail" id="dresses-10-indo-western-gown"><div class="detail-box"><a class="close-detail" href="#dresses">×</a><img alt="Indo-western gown" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAVMbPcobPWE4n4XUherWeWk3fXMfvvxtJv4nMkojCow&amp;s=10"/><div class="detail-info"><h2>Indo-western gown</h2><p>Indo-western gown – stylish and comfortable wear.</p><p class="detail-price">₹1,499</p><h3>Select Size</h3><div class="size-options"><input id="dresses-10-indo-western-gown-size-xs" name="dresses-10-indo-western-gown-size" type="radio"/><label for="dresses-10-indo-western-gown-size-xs">XS</label><input id="dresses-10-indo-western-gown-size-s" name="dresses-10-indo-western-gown-size" type="radio"/><label for="dresses-10-indo-western-gown-size-s">S</label><input checked="checked" id="dresses-10-indo-western-gown-size-m" name="dresses-10-indo-western-gown-size" type="radio"/><label for="dresses-10-indo-western-gown-size-m">M</label><input id="dresses-10-indo-western-gown-size-l" name="dresses-10-indo-western-gown-size" type="radio"/><label for="dresses-10-indo-western-gown-size-l">L</label><input id="dresses-10-indo-western-gown-size-xl" name="dresses-10-indo-western-gown-size" type="radio"/><label for="dresses-10-indo-western-gown-size-xl">XL</label></div></div></div></div><div class="product-detail" id="dresses-11-off-shoulder-gown"><div class="detail-box"><a class="close-detail" href="#dresses">×</a><img alt="off shoulder gown" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqRer6sAqvxeYcCd1Zbcg9eo2xxzcNSJ9XGBeuBRxmQw&amp;s=10"/><div class="detail-info"><h2>off shoulder gown</h2><p>off shoulder gown – stylish and comfortable wear.</p><p class="detail-price">₹1,499</p><h3>Select Size</h3><div class="size-options"><input id="dresses-11-off-shoulder-gown-size-xs" name="dresses-11-off-shoulder-gown-size" type="radio"/><label for="dresses-11-off-shoulder-gown-size-xs">XS</label><input id="dresses-11-off-shoulder-gown-size-s" name="dresses-11-off-shoulder-gown-size" type="radio"/><label for="dresses-11-off-shoulder-gown-size-s">S</label><input checked="checked" id="dresses-11-off-shoulder-gown-size-m" name="dresses-11-off-shoulder-gown-size" type="radio"/><label for="dresses-11-off-shoulder-gown-size-m">M</label><input id="dresses-11-off-shoulder-gown-size-l" name="dresses-11-off-shoulder-gown-size" type="radio"/><label for="dresses-11-off-shoulder-gown-size-l">L</label><input id="dresses-11-off-shoulder-gown-size-xl" name="dresses-11-off-shoulder-gown-size" type="radio"/><label for="dresses-11-off-shoulder-gown-size-xl">XL</label></div></div></div></div><div class="product-detail" id="dresses-12-one-shoulder-gown"><div class="detail-box"><a class="close-detail" href="#dresses">×</a><img alt="One shoulder gown" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREVQ6KyFMNKONHUB3X07Vcw-tjgDDlcvsgPp3HV7cbsA&amp;s=10"/><div class="detail-info"><h2>One shoulder gown</h2><p>One shoulder gown – stylish and comfortable wear.</p><p class="detail-price">₹1,499</p><h3>Select Size</h3><div class="size-options"><input id="dresses-12-one-shoulder-gown-size-xs" name="dresses-12-one-shoulder-gown-size" type="radio"/><label for="dresses-12-one-shoulder-gown-size-xs">XS</label><input id="dresses-12-one-shoulder-gown-size-s" name="dresses-12-one-shoulder-gown-size" type="radio"/><label for="dresses-12-one-shoulder-gown-size-s">S</label><input checked="checked" id="dresses-12-one-shoulder-gown-size-m" name="dresses-12-one-shoulder-gown-size" type="radio"/><label for="dresses-12-one-shoulder-gown-size-m">M</label><input id="dresses-12-one-shoulder-gown-size-l" name="dresses-12-one-shoulder-gown-size" type="radio"/><label for="dresses-12-one-shoulder-gown-size-l">L</label><input id="dresses-12-one-shoulder-gown-size-xl" name="dresses-12-one-shoulder-gown-size" type="radio"/><label for="dresses-12-one-shoulder-gown-size-xl">XL</label></div></div></div></div><a class="back" href="womens-collection.html">← Back to Women's Collection</a>
+</section>
+<section class="collection-group" id="tops">
+<h2>Women's <span>Tops Collection</span></h2>
+<div class="products">
+<a class="product-link" href="#tops-1-casual-top"><article class="product"><img alt="Casual top" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTxHZZ79O5A57LofKOBkiQEQZIintcY7-IK3oU23wjtg&amp;s=10"/><div class="info"><h3>Casual Top</h3><p class="price">₹699</p></div></article></a>
+<a class="product-link" href="#tops-2-summer-top"><article class="product"><img alt="Summer top" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJOAvR-m1VtEUuyQfCK8EUvhQ38jvml_Gso__g-m6Hqg&amp;s=10"/><div class="info"><h3>Summer Top</h3><p class="price">₹599</p></div></article></a>
+<a class="product-link" href="#tops-3-chic-top"><article class="product"><img alt="Chic top" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgI-KslDre1pHW_w5QT0x_2FZ1DKGt5Tdh4hU7VeMtAQ&amp;s=10"/><div class="info"><h3>Chic Top</h3><p class="price">₹799</p></div></article></a>
+<a class="product-link" href="#tops-4-printed-top"><article class="product"><img alt="Printed top" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_cHabpEOLR7f_r3eYH6Dl-_j2v4mgc-QR2eQGmzemsw&amp;s"/><div class="info"><h3>Printed Top</h3><p class="price">₹749</p></div></article></a>
+<a class="product-link" href="#tops-5-crop-top"><article class="product"><img alt="Casual top" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQabL5gxT5G413Am0z3zsxdwaY65L3YGCytPAgaT3f2Q&amp;s=10"/><div class="info"><h3>crop Top</h3><p class="price">₹699</p></div></article></a>
+<a class="product-link" href="#tops-6-peplum-top"><article class="product"><img alt="Summer top" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiKrnOMy-tka0isW46olK2Oo75nDbPbDtJoCWMSsZ5LA&amp;s=10"/><div class="info"><h3>Peplum top</h3><p class="price">₹599</p></div></article></a>
+<a class="product-link" href="#tops-7-off-shoulder-top"><article class="product"><img alt="Chic top" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvA2aUsbVeLMg11YISE9iT-LRAP15-WxmhCV3oGWO6eg&amp;s=10"/><div class="info"><h3>Off shoulder top</h3><p class="price">₹799</p></div></article></a>
+<a class="product-link" href="#tops-8-one-shoulder-top"><article class="product"><img alt="Printed top" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSB89RZmUdiRp_TKi3l0VAeha8_j-zAkTbOYjG7OYTd4Q&amp;s=10"/><div class="info"><h3>One shoulder Top</h3><p class="price">₹749</p></div></article></a>
+<a class="product-link" href="#tops-9-tube-top"><article class="product"><img alt="Casual top" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFoEJK0qj7lepw4t3gj5JOtiXPLJvVouDjFZE49Dt_cw&amp;s=10"/><div class="info"><h3>Tube Top</h3><p class="price">₹699</p></div></article></a>
+<a class="product-link" href="#tops-10-wrap-top"><article class="product"><img alt="Summer top" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqfZxPade9cOHI1YbLXMnR9kh2HUyGpZcJx0OoPJyDKQ&amp;s=10"/><div class="info"><h3>Wrap Top</h3><p class="price">₹599</p></div></article></a>
+<a class="product-link" href="#tops-11-tank-top"><article class="product"><img alt="Chic top" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJ63p-pAa-7UR98MwPBJKdVIvo3iNWa--Nv-_AERuMkQ&amp;s=10"/><div class="info"><h3>Tank Top</h3><p class="price">₹799</p></div></article></a>
+<a class="product-link" href="#tops-12-satin-top"><article class="product"><img alt="Printed top" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTScU5g-nH63TmJP2tIgViKqBMuHjOasT_OethrgMUHMw&amp;s=10"/><div class="info"><h3>Satin Top</h3><p class="price">₹749</p></div></article></a>
+</div>
+<div class="product-detail" id="tops-1-casual-top"><div class="detail-box"><a class="close-detail" href="#tops">×</a><img alt="Casual top" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTxHZZ79O5A57LofKOBkiQEQZIintcY7-IK3oU23wjtg&amp;s=10"/><div class="detail-info"><h2>Casual Top</h2><p>Casual Top – stylish and comfortable wear.</p><p class="detail-price">₹699</p><h3>Select Size</h3><div class="size-options"><input id="tops-1-casual-top-size-xs" name="tops-1-casual-top-size" type="radio"/><label for="tops-1-casual-top-size-xs">XS</label><input id="tops-1-casual-top-size-s" name="tops-1-casual-top-size" type="radio"/><label for="tops-1-casual-top-size-s">S</label><input checked="checked" id="tops-1-casual-top-size-m" name="tops-1-casual-top-size" type="radio"/><label for="tops-1-casual-top-size-m">M</label><input id="tops-1-casual-top-size-l" name="tops-1-casual-top-size" type="radio"/><label for="tops-1-casual-top-size-l">L</label><input id="tops-1-casual-top-size-xl" name="tops-1-casual-top-size" type="radio"/><label for="tops-1-casual-top-size-xl">XL</label></div></div></div></div><div class="product-detail" id="tops-2-summer-top"><div class="detail-box"><a class="close-detail" href="#tops">×</a><img alt="Summer top" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJOAvR-m1VtEUuyQfCK8EUvhQ38jvml_Gso__g-m6Hqg&amp;s=10"/><div class="detail-info"><h2>Summer Top</h2><p>Summer Top – stylish and comfortable wear.</p><p class="detail-price">₹599</p><h3>Select Size</h3><div class="size-options"><input id="tops-2-summer-top-size-xs" name="tops-2-summer-top-size" type="radio"/><label for="tops-2-summer-top-size-xs">XS</label><input id="tops-2-summer-top-size-s" name="tops-2-summer-top-size" type="radio"/><label for="tops-2-summer-top-size-s">S</label><input checked="checked" id="tops-2-summer-top-size-m" name="tops-2-summer-top-size" type="radio"/><label for="tops-2-summer-top-size-m">M</label><input id="tops-2-summer-top-size-l" name="tops-2-summer-top-size" type="radio"/><label for="tops-2-summer-top-size-l">L</label><input id="tops-2-summer-top-size-xl" name="tops-2-summer-top-size" type="radio"/><label for="tops-2-summer-top-size-xl">XL</label></div></div></div></div><div class="product-detail" id="tops-3-chic-top"><div class="detail-box"><a class="close-detail" href="#tops">×</a><img alt="Chic top" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgI-KslDre1pHW_w5QT0x_2FZ1DKGt5Tdh4hU7VeMtAQ&amp;s=10"/><div class="detail-info"><h2>Chic Top</h2><p>Chic Top – stylish and comfortable wear.</p><p class="detail-price">₹799</p><h3>Select Size</h3><div class="size-options"><input id="tops-3-chic-top-size-xs" name="tops-3-chic-top-size" type="radio"/><label for="tops-3-chic-top-size-xs">XS</label><input id="tops-3-chic-top-size-s" name="tops-3-chic-top-size" type="radio"/><label for="tops-3-chic-top-size-s">S</label><input checked="checked" id="tops-3-chic-top-size-m" name="tops-3-chic-top-size" type="radio"/><label for="tops-3-chic-top-size-m">M</label><input id="tops-3-chic-top-size-l" name="tops-3-chic-top-size" type="radio"/><label for="tops-3-chic-top-size-l">L</label><input id="tops-3-chic-top-size-xl" name="tops-3-chic-top-size" type="radio"/><label for="tops-3-chic-top-size-xl">XL</label></div></div></div></div><div class="product-detail" id="tops-4-printed-top"><div class="detail-box"><a class="close-detail" href="#tops">×</a><img alt="Printed top" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_cHabpEOLR7f_r3eYH6Dl-_j2v4mgc-QR2eQGmzemsw&amp;s"/><div class="detail-info"><h2>Printed Top</h2><p>Printed Top – stylish and comfortable wear.</p><p class="detail-price">₹749</p><h3>Select Size</h3><div class="size-options"><input id="tops-4-printed-top-size-xs" name="tops-4-printed-top-size" type="radio"/><label for="tops-4-printed-top-size-xs">XS</label><input id="tops-4-printed-top-size-s" name="tops-4-printed-top-size" type="radio"/><label for="tops-4-printed-top-size-s">S</label><input checked="checked" id="tops-4-printed-top-size-m" name="tops-4-printed-top-size" type="radio"/><label for="tops-4-printed-top-size-m">M</label><input id="tops-4-printed-top-size-l" name="tops-4-printed-top-size" type="radio"/><label for="tops-4-printed-top-size-l">L</label><input id="tops-4-printed-top-size-xl" name="tops-4-printed-top-size" type="radio"/><label for="tops-4-printed-top-size-xl">XL</label></div></div></div></div><div class="product-detail" id="tops-5-crop-top"><div class="detail-box"><a class="close-detail" href="#tops">×</a><img alt="Casual top" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQabL5gxT5G413Am0z3zsxdwaY65L3YGCytPAgaT3f2Q&amp;s=10"/><div class="detail-info"><h2>crop Top</h2><p>crop Top – stylish and comfortable wear.</p><p class="detail-price">₹699</p><h3>Select Size</h3><div class="size-options"><input id="tops-5-crop-top-size-xs" name="tops-5-crop-top-size" type="radio"/><label for="tops-5-crop-top-size-xs">XS</label><input id="tops-5-crop-top-size-s" name="tops-5-crop-top-size" type="radio"/><label for="tops-5-crop-top-size-s">S</label><input checked="checked" id="tops-5-crop-top-size-m" name="tops-5-crop-top-size" type="radio"/><label for="tops-5-crop-top-size-m">M</label><input id="tops-5-crop-top-size-l" name="tops-5-crop-top-size" type="radio"/><label for="tops-5-crop-top-size-l">L</label><input id="tops-5-crop-top-size-xl" name="tops-5-crop-top-size" type="radio"/><label for="tops-5-crop-top-size-xl">XL</label></div></div></div></div><div class="product-detail" id="tops-6-peplum-top"><div class="detail-box"><a class="close-detail" href="#tops">×</a><img alt="Summer top" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiKrnOMy-tka0isW46olK2Oo75nDbPbDtJoCWMSsZ5LA&amp;s=10"/><div class="detail-info"><h2>Peplum top</h2><p>Peplum top – stylish and comfortable wear.</p><p class="detail-price">₹599</p><h3>Select Size</h3><div class="size-options"><input id="tops-6-peplum-top-size-xs" name="tops-6-peplum-top-size" type="radio"/><label for="tops-6-peplum-top-size-xs">XS</label><input id="tops-6-peplum-top-size-s" name="tops-6-peplum-top-size" type="radio"/><label for="tops-6-peplum-top-size-s">S</label><input checked="checked" id="tops-6-peplum-top-size-m" name="tops-6-peplum-top-size" type="radio"/><label for="tops-6-peplum-top-size-m">M</label><input id="tops-6-peplum-top-size-l" name="tops-6-peplum-top-size" type="radio"/><label for="tops-6-peplum-top-size-l">L</label><input id="tops-6-peplum-top-size-xl" name="tops-6-peplum-top-size" type="radio"/><label for="tops-6-peplum-top-size-xl">XL</label></div></div></div></div><div class="product-detail" id="tops-7-off-shoulder-top"><div class="detail-box"><a class="close-detail" href="#tops">×</a><img alt="Chic top" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvA2aUsbVeLMg11YISE9iT-LRAP15-WxmhCV3oGWO6eg&amp;s=10"/><div class="detail-info"><h2>Off shoulder top</h2><p>Off shoulder top – stylish and comfortable wear.</p><p class="detail-price">₹799</p><h3>Select Size</h3><div class="size-options"><input id="tops-7-off-shoulder-top-size-xs" name="tops-7-off-shoulder-top-size" type="radio"/><label for="tops-7-off-shoulder-top-size-xs">XS</label><input id="tops-7-off-shoulder-top-size-s" name="tops-7-off-shoulder-top-size" type="radio"/><label for="tops-7-off-shoulder-top-size-s">S</label><input checked="checked" id="tops-7-off-shoulder-top-size-m" name="tops-7-off-shoulder-top-size" type="radio"/><label for="tops-7-off-shoulder-top-size-m">M</label><input id="tops-7-off-shoulder-top-size-l" name="tops-7-off-shoulder-top-size" type="radio"/><label for="tops-7-off-shoulder-top-size-l">L</label><input id="tops-7-off-shoulder-top-size-xl" name="tops-7-off-shoulder-top-size" type="radio"/><label for="tops-7-off-shoulder-top-size-xl">XL</label></div></div></div></div><div class="product-detail" id="tops-8-one-shoulder-top"><div class="detail-box"><a class="close-detail" href="#tops">×</a><img alt="Printed top" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSB89RZmUdiRp_TKi3l0VAeha8_j-zAkTbOYjG7OYTd4Q&amp;s=10"/><div class="detail-info"><h2>One shoulder Top</h2><p>One shoulder Top – stylish and comfortable wear.</p><p class="detail-price">₹749</p><h3>Select Size</h3><div class="size-options"><input id="tops-8-one-shoulder-top-size-xs" name="tops-8-one-shoulder-top-size" type="radio"/><label for="tops-8-one-shoulder-top-size-xs">XS</label><input id="tops-8-one-shoulder-top-size-s" name="tops-8-one-shoulder-top-size" type="radio"/><label for="tops-8-one-shoulder-top-size-s">S</label><input checked="checked" id="tops-8-one-shoulder-top-size-m" name="tops-8-one-shoulder-top-size" type="radio"/><label for="tops-8-one-shoulder-top-size-m">M</label><input id="tops-8-one-shoulder-top-size-l" name="tops-8-one-shoulder-top-size" type="radio"/><label for="tops-8-one-shoulder-top-size-l">L</label><input id="tops-8-one-shoulder-top-size-xl" name="tops-8-one-shoulder-top-size" type="radio"/><label for="tops-8-one-shoulder-top-size-xl">XL</label></div></div></div></div><div class="product-detail" id="tops-9-tube-top"><div class="detail-box"><a class="close-detail" href="#tops">×</a><img alt="Casual top" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFoEJK0qj7lepw4t3gj5JOtiXPLJvVouDjFZE49Dt_cw&amp;s=10"/><div class="detail-info"><h2>Tube Top</h2><p>Tube Top – stylish and comfortable wear.</p><p class="detail-price">₹699</p><h3>Select Size</h3><div class="size-options"><input id="tops-9-tube-top-size-xs" name="tops-9-tube-top-size" type="radio"/><label for="tops-9-tube-top-size-xs">XS</label><input id="tops-9-tube-top-size-s" name="tops-9-tube-top-size" type="radio"/><label for="tops-9-tube-top-size-s">S</label><input checked="checked" id="tops-9-tube-top-size-m" name="tops-9-tube-top-size" type="radio"/><label for="tops-9-tube-top-size-m">M</label><input id="tops-9-tube-top-size-l" name="tops-9-tube-top-size" type="radio"/><label for="tops-9-tube-top-size-l">L</label><input id="tops-9-tube-top-size-xl" name="tops-9-tube-top-size" type="radio"/><label for="tops-9-tube-top-size-xl">XL</label></div></div></div></div><div class="product-detail" id="tops-10-wrap-top"><div class="detail-box"><a class="close-detail" href="#tops">×</a><img alt="Summer top" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqfZxPade9cOHI1YbLXMnR9kh2HUyGpZcJx0OoPJyDKQ&amp;s=10"/><div class="detail-info"><h2>Wrap Top</h2><p>Wrap Top – stylish and comfortable wear.</p><p class="detail-price">₹599</p><h3>Select Size</h3><div class="size-options"><input id="tops-10-wrap-top-size-xs" name="tops-10-wrap-top-size" type="radio"/><label for="tops-10-wrap-top-size-xs">XS</label><input id="tops-10-wrap-top-size-s" name="tops-10-wrap-top-size" type="radio"/><label for="tops-10-wrap-top-size-s">S</label><input checked="checked" id="tops-10-wrap-top-size-m" name="tops-10-wrap-top-size" type="radio"/><label for="tops-10-wrap-top-size-m">M</label><input id="tops-10-wrap-top-size-l" name="tops-10-wrap-top-size" type="radio"/><label for="tops-10-wrap-top-size-l">L</label><input id="tops-10-wrap-top-size-xl" name="tops-10-wrap-top-size" type="radio"/><label for="tops-10-wrap-top-size-xl">XL</label></div></div></div></div><div class="product-detail" id="tops-11-tank-top"><div class="detail-box"><a class="close-detail" href="#tops">×</a><img alt="Chic top" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJ63p-pAa-7UR98MwPBJKdVIvo3iNWa--Nv-_AERuMkQ&amp;s=10"/><div class="detail-info"><h2>Tank Top</h2><p>Tank Top – stylish and comfortable wear.</p><p class="detail-price">₹799</p><h3>Select Size</h3><div class="size-options"><input id="tops-11-tank-top-size-xs" name="tops-11-tank-top-size" type="radio"/><label for="tops-11-tank-top-size-xs">XS</label><input id="tops-11-tank-top-size-s" name="tops-11-tank-top-size" type="radio"/><label for="tops-11-tank-top-size-s">S</label><input checked="checked" id="tops-11-tank-top-size-m" name="tops-11-tank-top-size" type="radio"/><label for="tops-11-tank-top-size-m">M</label><input id="tops-11-tank-top-size-l" name="tops-11-tank-top-size" type="radio"/><label for="tops-11-tank-top-size-l">L</label><input id="tops-11-tank-top-size-xl" name="tops-11-tank-top-size" type="radio"/><label for="tops-11-tank-top-size-xl">XL</label></div></div></div></div><div class="product-detail" id="tops-12-satin-top"><div class="detail-box"><a class="close-detail" href="#tops">×</a><img alt="Printed top" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTScU5g-nH63TmJP2tIgViKqBMuHjOasT_OethrgMUHMw&amp;s=10"/><div class="detail-info"><h2>Satin Top</h2><p>Satin Top – stylish and comfortable wear.</p><p class="detail-price">₹749</p><h3>Select Size</h3><div class="size-options"><input id="tops-12-satin-top-size-xs" name="tops-12-satin-top-size" type="radio"/><label for="tops-12-satin-top-size-xs">XS</label><input id="tops-12-satin-top-size-s" name="tops-12-satin-top-size" type="radio"/><label for="tops-12-satin-top-size-s">S</label><input checked="checked" id="tops-12-satin-top-size-m" name="tops-12-satin-top-size" type="radio"/><label for="tops-12-satin-top-size-m">M</label><input id="tops-12-satin-top-size-l" name="tops-12-satin-top-size" type="radio"/><label for="tops-12-satin-top-size-l">L</label><input id="tops-12-satin-top-size-xl" name="tops-12-satin-top-size" type="radio"/><label for="tops-12-satin-top-size-xl">XL</label></div></div></div></div><a class="back" href="womens-collection.html">← Back to Women's Collection</a>
+</section>
+<section class="collection-group" id="kurtis">
+<h2>Women's <span>Kurtis Collection</span></h2>
+<div class="products">
+<a class="product-link" href="#kurtis-1-printed-kurti"><article class="product"><img alt="Printed kurti" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUrtmm6tWabnYPj0Uwsmv3wGp1ZL4fZ__d3_WrrpKKnA&amp;s=10"/><div class="info"><h3>Printed Kurti</h3><p class="price">₹899</p></div></article></a>
+<a class="product-link" href="#kurtis-2-traditional-kurti"><article class="product"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRtQFyWFSoYVcGzAUNvIyoNg92G9ijJySz8yoE7VVAEQ&amp;s=10"/><div class="info"><h3>Traditional Kurti</h3><p class="price">₹1,099</p></div></article></a>
+<a class="product-link" href="#kurtis-3-festive-kurti"><article class="product"><img alt="Festive kurti" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqn2qL8nut1XKxSDN55u5KeVgl30o8cqNfrjzfK7xxqg&amp;s=10"/><div class="info"><h3>Festive Kurti</h3><p class="price">₹1,299</p></div></article></a>
+<a class="product-link" href="#kurtis-4-casual-kurti"><article class="product"><img alt="Casual kurti" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBqCDc-qZ3vdG6awrALne8Au3yB_45-I7mKaz3TmeLqg&amp;s=10"/><div class="info"><h3>Casual Kurti</h3><p class="price">₹799</p></div></article></a>
+<a class="product-link" href="#kurtis-5-casual-kurti"><article class="product"><img alt="Casual kurti" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRbpMWN5yvqOkZyZsu1HS6basAcLpuz4yRUOx8j5Oib2A&amp;s=10"/><div class="info"><h3>Casual kurti</h3><p class="price">₹899</p></div></article></a>
+<a class="product-link" href="#kurtis-6-short-kurti"><article class="product"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR31ezE1BvYLeS62NX_TaHXTjWv-Og-Ys32Ye6DoO9JYQ&amp;s=10"/><div class="info"><h3>Short kurti</h3><p class="price">₹1,099</p></div></article></a>
+<a class="product-link" href="#kurtis-7-cotton-kurti"><article class="product"><img alt="Festive kurti" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqa-_R-p4hVugltjntVZYl4neRZw2xgyL6jbczibzKBw&amp;s=10"/><div class="info"><h3>Cotton Kurti</h3><p class="price">₹1,299</p></div></article></a>
+<a class="product-link" href="#kurtis-8-anarkali-kurti"><article class="product"><img alt="Casual kurti" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXHliGdM8JaySNjn0dFnaeYTJc0QvPig7ZyEldpI8jDA&amp;s=10"/><div class="info"><h3>Anarkali Kurti</h3><p class="price">₹799</p></div></article></a>
+<a class="product-link" href="#kurtis-9-staright-kurti"><article class="product"><img alt="Printed kurti" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxAybka-40_BxyFO6MHWqOd3eTXeNCgpABbwEeF6TE2Q&amp;s=10"/><div class="info"><h3>Staright Kurti</h3><p class="price">₹899</p></div></article></a>
+<a class="product-link" href="#kurtis-10-traditional-kurti"><article class="product"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTe-A1VBwhH-QDdv1T1JCUow5L66_PlMecZP-WS7JNIwg&amp;s=10"/><div class="info"><h3>Traditional Kurti</h3><p class="price">₹1,099</p></div></article></a>
+<a class="product-link" href="#kurtis-11-festive-kurti"><article class="product"><img alt="Festive kurti" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPzXqPssmymfpaC5eBgpQeHVXHu3qeMxEy9dHZGX3GKw&amp;s"/><div class="info"><h3>Festive Kurti</h3><p class="price">₹1,299</p></div></article></a>
+<a class="product-link" href="#kurtis-12-casual-kurti"><article class="product"><img alt="Casual kurti" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSGE6HyMVw-R8odaL6znsVhPeKhHNsiV-jtpN6XUdEh_A&amp;s=10"/><div class="info"><h3>Casual Kurti</h3><p class="price">₹799</p></div></article></a>
+</div>
+<div class="product-detail" id="kurtis-1-printed-kurti"><div class="detail-box"><a class="close-detail" href="#kurtis">×</a><img alt="Printed kurti" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUrtmm6tWabnYPj0Uwsmv3wGp1ZL4fZ__d3_WrrpKKnA&amp;s=10"/><div class="detail-info"><h2>Printed Kurti</h2><p>Printed Kurti – stylish and comfortable wear.</p><p class="detail-price">₹899</p><h3>Select Size</h3><div class="size-options"><input id="kurtis-1-printed-kurti-size-xs" name="kurtis-1-printed-kurti-size" type="radio"/><label for="kurtis-1-printed-kurti-size-xs">XS</label><input id="kurtis-1-printed-kurti-size-s" name="kurtis-1-printed-kurti-size" type="radio"/><label for="kurtis-1-printed-kurti-size-s">S</label><input checked="checked" id="kurtis-1-printed-kurti-size-m" name="kurtis-1-printed-kurti-size" type="radio"/><label for="kurtis-1-printed-kurti-size-m">M</label><input id="kurtis-1-printed-kurti-size-l" name="kurtis-1-printed-kurti-size" type="radio"/><label for="kurtis-1-printed-kurti-size-l">L</label><input id="kurtis-1-printed-kurti-size-xl" name="kurtis-1-printed-kurti-size" type="radio"/><label for="kurtis-1-printed-kurti-size-xl">XL</label></div></div></div></div><div class="product-detail" id="kurtis-2-traditional-kurti"><div class="detail-box"><a class="close-detail" href="#kurtis">×</a><img alt="Traditional Kurti" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRtQFyWFSoYVcGzAUNvIyoNg92G9ijJySz8yoE7VVAEQ&amp;s=10"/><div class="detail-info"><h2>Traditional Kurti</h2><p>Traditional Kurti – stylish and comfortable wear.</p><p class="detail-price">₹1,099</p><h3>Select Size</h3><div class="size-options"><input id="kurtis-2-traditional-kurti-size-xs" name="kurtis-2-traditional-kurti-size" type="radio"/><label for="kurtis-2-traditional-kurti-size-xs">XS</label><input id="kurtis-2-traditional-kurti-size-s" name="kurtis-2-traditional-kurti-size" type="radio"/><label for="kurtis-2-traditional-kurti-size-s">S</label><input checked="checked" id="kurtis-2-traditional-kurti-size-m" name="kurtis-2-traditional-kurti-size" type="radio"/><label for="kurtis-2-traditional-kurti-size-m">M</label><input id="kurtis-2-traditional-kurti-size-l" name="kurtis-2-traditional-kurti-size" type="radio"/><label for="kurtis-2-traditional-kurti-size-l">L</label><input id="kurtis-2-traditional-kurti-size-xl" name="kurtis-2-traditional-kurti-size" type="radio"/><label for="kurtis-2-traditional-kurti-size-xl">XL</label></div></div></div></div><div class="product-detail" id="kurtis-3-festive-kurti"><div class="detail-box"><a class="close-detail" href="#kurtis">×</a><img alt="Festive kurti" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqn2qL8nut1XKxSDN55u5KeVgl30o8cqNfrjzfK7xxqg&amp;s=10"/><div class="detail-info"><h2>Festive Kurti</h2><p>Festive Kurti – stylish and comfortable wear.</p><p class="detail-price">₹1,299</p><h3>Select Size</h3><div class="size-options"><input id="kurtis-3-festive-kurti-size-xs" name="kurtis-3-festive-kurti-size" type="radio"/><label for="kurtis-3-festive-kurti-size-xs">XS</label><input id="kurtis-3-festive-kurti-size-s" name="kurtis-3-festive-kurti-size" type="radio"/><label for="kurtis-3-festive-kurti-size-s">S</label><input checked="checked" id="kurtis-3-festive-kurti-size-m" name="kurtis-3-festive-kurti-size" type="radio"/><label for="kurtis-3-festive-kurti-size-m">M</label><input id="kurtis-3-festive-kurti-size-l" name="kurtis-3-festive-kurti-size" type="radio"/><label for="kurtis-3-festive-kurti-size-l">L</label><input id="kurtis-3-festive-kurti-size-xl" name="kurtis-3-festive-kurti-size" type="radio"/><label for="kurtis-3-festive-kurti-size-xl">XL</label></div></div></div></div><div class="product-detail" id="kurtis-4-casual-kurti"><div class="detail-box"><a class="close-detail" href="#kurtis">×</a><img alt="Casual kurti" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBqCDc-qZ3vdG6awrALne8Au3yB_45-I7mKaz3TmeLqg&amp;s=10"/><div class="detail-info"><h2>Casual Kurti</h2><p>Casual Kurti – stylish and comfortable wear.</p><p class="detail-price">₹799</p><h3>Select Size</h3><div class="size-options"><input id="kurtis-4-casual-kurti-size-xs" name="kurtis-4-casual-kurti-size" type="radio"/><label for="kurtis-4-casual-kurti-size-xs">XS</label><input id="kurtis-4-casual-kurti-size-s" name="kurtis-4-casual-kurti-size" type="radio"/><label for="kurtis-4-casual-kurti-size-s">S</label><input checked="checked" id="kurtis-4-casual-kurti-size-m" name="kurtis-4-casual-kurti-size" type="radio"/><label for="kurtis-4-casual-kurti-size-m">M</label><input id="kurtis-4-casual-kurti-size-l" name="kurtis-4-casual-kurti-size" type="radio"/><label for="kurtis-4-casual-kurti-size-l">L</label><input id="kurtis-4-casual-kurti-size-xl" name="kurtis-4-casual-kurti-size" type="radio"/><label for="kurtis-4-casual-kurti-size-xl">XL</label></div></div></div></div><div class="product-detail" id="kurtis-5-casual-kurti"><div class="detail-box"><a class="close-detail" href="#kurtis">×</a><img alt="Casual kurti" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRbpMWN5yvqOkZyZsu1HS6basAcLpuz4yRUOx8j5Oib2A&amp;s=10"/><div class="detail-info"><h2>Casual kurti</h2><p>Casual kurti – stylish and comfortable wear.</p><p class="detail-price">₹899</p><h3>Select Size</h3><div class="size-options"><input id="kurtis-5-casual-kurti-size-xs" name="kurtis-5-casual-kurti-size" type="radio"/><label for="kurtis-5-casual-kurti-size-xs">XS</label><input id="kurtis-5-casual-kurti-size-s" name="kurtis-5-casual-kurti-size" type="radio"/><label for="kurtis-5-casual-kurti-size-s">S</label><input checked="checked" id="kurtis-5-casual-kurti-size-m" name="kurtis-5-casual-kurti-size" type="radio"/><label for="kurtis-5-casual-kurti-size-m">M</label><input id="kurtis-5-casual-kurti-size-l" name="kurtis-5-casual-kurti-size" type="radio"/><label for="kurtis-5-casual-kurti-size-l">L</label><input id="kurtis-5-casual-kurti-size-xl" name="kurtis-5-casual-kurti-size" type="radio"/><label for="kurtis-5-casual-kurti-size-xl">XL</label></div></div></div></div><div class="product-detail" id="kurtis-6-short-kurti"><div class="detail-box"><a class="close-detail" href="#kurtis">×</a><img alt="Short kurti" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR31ezE1BvYLeS62NX_TaHXTjWv-Og-Ys32Ye6DoO9JYQ&amp;s=10"/><div class="detail-info"><h2>Short kurti</h2><p>Short kurti – stylish and comfortable wear.</p><p class="detail-price">₹1,099</p><h3>Select Size</h3><div class="size-options"><input id="kurtis-6-short-kurti-size-xs" name="kurtis-6-short-kurti-size" type="radio"/><label for="kurtis-6-short-kurti-size-xs">XS</label><input id="kurtis-6-short-kurti-size-s" name="kurtis-6-short-kurti-size" type="radio"/><label for="kurtis-6-short-kurti-size-s">S</label><input checked="checked" id="kurtis-6-short-kurti-size-m" name="kurtis-6-short-kurti-size" type="radio"/><label for="kurtis-6-short-kurti-size-m">M</label><input id="kurtis-6-short-kurti-size-l" name="kurtis-6-short-kurti-size" type="radio"/><label for="kurtis-6-short-kurti-size-l">L</label><input id="kurtis-6-short-kurti-size-xl" name="kurtis-6-short-kurti-size" type="radio"/><label for="kurtis-6-short-kurti-size-xl">XL</label></div></div></div></div><div class="product-detail" id="kurtis-7-cotton-kurti"><div class="detail-box"><a class="close-detail" href="#kurtis">×</a><img alt="Festive kurti" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqa-_R-p4hVugltjntVZYl4neRZw2xgyL6jbczibzKBw&amp;s=10"/><div class="detail-info"><h2>Cotton Kurti</h2><p>Cotton Kurti – stylish and comfortable wear.</p><p class="detail-price">₹1,299</p><h3>Select Size</h3><div class="size-options"><input id="kurtis-7-cotton-kurti-size-xs" name="kurtis-7-cotton-kurti-size" type="radio"/><label for="kurtis-7-cotton-kurti-size-xs">XS</label><input id="kurtis-7-cotton-kurti-size-s" name="kurtis-7-cotton-kurti-size" type="radio"/><label for="kurtis-7-cotton-kurti-size-s">S</label><input checked="checked" id="kurtis-7-cotton-kurti-size-m" name="kurtis-7-cotton-kurti-size" type="radio"/><label for="kurtis-7-cotton-kurti-size-m">M</label><input id="kurtis-7-cotton-kurti-size-l" name="kurtis-7-cotton-kurti-size" type="radio"/><label for="kurtis-7-cotton-kurti-size-l">L</label><input id="kurtis-7-cotton-kurti-size-xl" name="kurtis-7-cotton-kurti-size" type="radio"/><label for="kurtis-7-cotton-kurti-size-xl">XL</label></div></div></div></div><div class="product-detail" id="kurtis-8-anarkali-kurti"><div class="detail-box"><a class="close-detail" href="#kurtis">×</a><img alt="Casual kurti" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXHliGdM8JaySNjn0dFnaeYTJc0QvPig7ZyEldpI8jDA&amp;s=10"/><div class="detail-info"><h2>Anarkali Kurti</h2><p>Anarkali Kurti – stylish and comfortable wear.</p><p class="detail-price">₹799</p><h3>Select Size</h3><div class="size-options"><input id="kurtis-8-anarkali-kurti-size-xs" name="kurtis-8-anarkali-kurti-size" type="radio"/><label for="kurtis-8-anarkali-kurti-size-xs">XS</label><input id="kurtis-8-anarkali-kurti-size-s" name="kurtis-8-anarkali-kurti-size" type="radio"/><label for="kurtis-8-anarkali-kurti-size-s">S</label><input checked="checked" id="kurtis-8-anarkali-kurti-size-m" name="kurtis-8-anarkali-kurti-size" type="radio"/><label for="kurtis-8-anarkali-kurti-size-m">M</label><input id="kurtis-8-anarkali-kurti-size-l" name="kurtis-8-anarkali-kurti-size" type="radio"/><label for="kurtis-8-anarkali-kurti-size-l">L</label><input id="kurtis-8-anarkali-kurti-size-xl" name="kurtis-8-anarkali-kurti-size" type="radio"/><label for="kurtis-8-anarkali-kurti-size-xl">XL</label></div></div></div></div><div class="product-detail" id="kurtis-9-staright-kurti"><div class="detail-box"><a class="close-detail" href="#kurtis">×</a><img alt="Printed kurti" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxAybka-40_BxyFO6MHWqOd3eTXeNCgpABbwEeF6TE2Q&amp;s=10"/><div class="detail-info"><h2>Staright Kurti</h2><p>Staright Kurti – stylish and comfortable wear.</p><p class="detail-price">₹899</p><h3>Select Size</h3><div class="size-options"><input id="kurtis-9-staright-kurti-size-xs" name="kurtis-9-staright-kurti-size" type="radio"/><label for="kurtis-9-staright-kurti-size-xs">XS</label><input id="kurtis-9-staright-kurti-size-s" name="kurtis-9-staright-kurti-size" type="radio"/><label for="kurtis-9-staright-kurti-size-s">S</label><input checked="checked" id="kurtis-9-staright-kurti-size-m" name="kurtis-9-staright-kurti-size" type="radio"/><label for="kurtis-9-staright-kurti-size-m">M</label><input id="kurtis-9-staright-kurti-size-l" name="kurtis-9-staright-kurti-size" type="radio"/><label for="kurtis-9-staright-kurti-size-l">L</label><input id="kurtis-9-staright-kurti-size-xl" name="kurtis-9-staright-kurti-size" type="radio"/><label for="kurtis-9-staright-kurti-size-xl">XL</label></div></div></div></div><div class="product-detail" id="kurtis-10-traditional-kurti"><div class="detail-box"><a class="close-detail" href="#kurtis">×</a><img alt="Traditional Kurti" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTe-A1VBwhH-QDdv1T1JCUow5L66_PlMecZP-WS7JNIwg&amp;s=10"/><div class="detail-info"><h2>Traditional Kurti</h2><p>Traditional Kurti – stylish and comfortable wear.</p><p class="detail-price">₹1,099</p><h3>Select Size</h3><div class="size-options"><input id="kurtis-10-traditional-kurti-size-xs" name="kurtis-10-traditional-kurti-size" type="radio"/><label for="kurtis-10-traditional-kurti-size-xs">XS</label><input id="kurtis-10-traditional-kurti-size-s" name="kurtis-10-traditional-kurti-size" type="radio"/><label for="kurtis-10-traditional-kurti-size-s">S</label><input checked="checked" id="kurtis-10-traditional-kurti-size-m" name="kurtis-10-traditional-kurti-size" type="radio"/><label for="kurtis-10-traditional-kurti-size-m">M</label><input id="kurtis-10-traditional-kurti-size-l" name="kurtis-10-traditional-kurti-size" type="radio"/><label for="kurtis-10-traditional-kurti-size-l">L</label><input id="kurtis-10-traditional-kurti-size-xl" name="kurtis-10-traditional-kurti-size" type="radio"/><label for="kurtis-10-traditional-kurti-size-xl">XL</label></div></div></div></div><div class="product-detail" id="kurtis-11-festive-kurti"><div class="detail-box"><a class="close-detail" href="#kurtis">×</a><img alt="Festive kurti" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPzXqPssmymfpaC5eBgpQeHVXHu3qeMxEy9dHZGX3GKw&amp;s"/><div class="detail-info"><h2>Festive Kurti</h2><p>Festive Kurti – stylish and comfortable wear.</p><p class="detail-price">₹1,299</p><h3>Select Size</h3><div class="size-options"><input id="kurtis-11-festive-kurti-size-xs" name="kurtis-11-festive-kurti-size" type="radio"/><label for="kurtis-11-festive-kurti-size-xs">XS</label><input id="kurtis-11-festive-kurti-size-s" name="kurtis-11-festive-kurti-size" type="radio"/><label for="kurtis-11-festive-kurti-size-s">S</label><input checked="checked" id="kurtis-11-festive-kurti-size-m" name="kurtis-11-festive-kurti-size" type="radio"/><label for="kurtis-11-festive-kurti-size-m">M</label><input id="kurtis-11-festive-kurti-size-l" name="kurtis-11-festive-kurti-size" type="radio"/><label for="kurtis-11-festive-kurti-size-l">L</label><input id="kurtis-11-festive-kurti-size-xl" name="kurtis-11-festive-kurti-size" type="radio"/><label for="kurtis-11-festive-kurti-size-xl">XL</label></div></div></div></div><div class="product-detail" id="kurtis-12-casual-kurti"><div class="detail-box"><a class="close-detail" href="#kurtis">×</a><img alt="Casual kurti" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSGE6HyMVw-R8odaL6znsVhPeKhHNsiV-jtpN6XUdEh_A&amp;s=10"/><div class="detail-info"><h2>Casual Kurti</h2><p>Casual Kurti – stylish and comfortable wear.</p><p class="detail-price">₹799</p><h3>Select Size</h3><div class="size-options"><input id="kurtis-12-casual-kurti-size-xs" name="kurtis-12-casual-kurti-size" type="radio"/><label for="kurtis-12-casual-kurti-size-xs">XS</label><input id="kurtis-12-casual-kurti-size-s" name="kurtis-12-casual-kurti-size" type="radio"/><label for="kurtis-12-casual-kurti-size-s">S</label><input checked="checked" id="kurtis-12-casual-kurti-size-m" name="kurtis-12-casual-kurti-size" type="radio"/><label for="kurtis-12-casual-kurti-size-m">M</label><input id="kurtis-12-casual-kurti-size-l" name="kurtis-12-casual-kurti-size" type="radio"/><label for="kurtis-12-casual-kurti-size-l">L</label><input id="kurtis-12-casual-kurti-size-xl" name="kurtis-12-casual-kurti-size" type="radio"/><label for="kurtis-12-casual-kurti-size-xl">XL</label></div></div></div></div><a class="back" href="womens-collection.html">← Back to Women's Collection</a>
+</section>
+<section class="collection-group" id="jeans">
+<h2>Women's <span>Jeans Collection</span></h2>
+<div class="products">
+<a class="product-link" href="#jeans-1-blue-jeans"><article class="product"><img alt="Blue jeans" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpxsI2fWszttNHRD7k6Q9RL5SQQ0UJWpFlrW1iDgSRMA&amp;s=10"/><div class="info"><h3>Blue Jeans</h3><p class="price">₹1,299</p></div></article></a>
+<a class="product-link" href="#jeans-2-straight-fit-jeans"><article class="product"><img alt="Straight fit jeans" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfBnKnRmCa7p8UdDvez34lqV6O7kGHmE1V0UT4tN5w1g&amp;s=10"/><div class="info"><h3>Straight Fit Jeans</h3><p class="price">₹1,399</p></div></article></a>
+<a class="product-link" href="#jeans-3-classic-denim"><article class="product"><img alt="Denim jeans" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSsK5blvRYbPOxDteDC5cP-c6z7CdZhy_hq1jHyW5ROA&amp;s=10"/><div class="info"><h3>Classic Denim</h3><p class="price">₹1,499</p></div></article></a>
+<a class="product-link" href="#jeans-4-black-jeans"><article class="product"><img alt="Black jeans" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZnhzGJUcW8ovifFa62J1Qy4ls-gNkfIC9rayIkzlfCw&amp;s=10"/><div class="info"><h3>Black Jeans</h3><p class="price">₹1,199</p></div></article></a>
+<a class="product-link" href="#jeans-5-blue-jeans"><article class="product"><img alt="Blue jeans" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR__pqh286fs9djlckqA2Txo5I6OHYndbYo4Iky79jL8g&amp;s"/><div class="info"><h3>Blue Jeans</h3><p class="price">₹1,299</p></div></article></a>
+<a class="product-link" href="#jeans-6-wide-leg-jeans"><article class="product"><img alt="Straight fit jeans" src="https://offduty.in/cdn/shop/files/IMG_9275.png?v=1768303407"/><div class="info"><h3>Wide leg jeans</h3><p class="price">₹1,399</p></div></article></a>
+<a class="product-link" href="#jeans-7-baggy-denim"><article class="product"><img alt="Denim jeans" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGucWoFX8WWvbRm3OKn7r-YdHlIxhf_Km8mjJIVOrA5w&amp;s=10"/><div class="info"><h3>Baggy Denim</h3><p class="price">₹1,499</p></div></article></a>
+<a class="product-link" href="#jeans-8-black-jeans"><article class="product"><img alt="Black jeans" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS4PTKCjFau7Qs_MH0fu3TtCeAMGQwjw7I9BM8gpHIp6w&amp;s=10"/><div class="info"><h3>Black Jeans</h3><p class="price">₹1,199</p></div></article></a>
+<a class="product-link" href="#jeans-9-straight-fit-jeans"><article class="product"><img alt="Straight fit jeans" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwi1It_ByrkOewK71rZxoUjKl_pQlDfOaRt9tLATCR2g&amp;s=10"/><div class="info"><h3>Straight Fit Jeans</h3><p class="price">₹1,399</p></div></article></a>
+<a class="product-link" href="#jeans-10-classic-denim"><article class="product"><img alt="Denim jeans" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRE07KGf6Ly-vIN00gXV5yjWJhNEZ9Y5VvxP4oUMLxW9w&amp;s=10"/><div class="info"><h3>Classic Denim</h3><p class="price">₹1,499</p></div></article></a>
+<a class="product-link" href="#jeans-11-black-jeans"><article class="product"><img alt="Black jeans" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTq6m6E7E9VhQAA9StyZD19-zOch9WxVt-i8mq10CgtTg&amp;s=10"/><div class="info"><h3>Black Jeans</h3><p class="price">₹1,199</p></div></article></a>
+</div>
+<div class="product-detail" id="jeans-1-blue-jeans"><div class="detail-box"><a class="close-detail" href="#jeans">×</a><img alt="Blue jeans" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpxsI2fWszttNHRD7k6Q9RL5SQQ0UJWpFlrW1iDgSRMA&amp;s=10"/><div class="detail-info"><h2>Blue Jeans</h2><p>Blue Jeans – stylish and comfortable wear.</p><p class="detail-price">₹1,299</p><h3>Select Size</h3><div class="size-options"><input id="jeans-1-blue-jeans-size-xs" name="jeans-1-blue-jeans-size" type="radio"/><label for="jeans-1-blue-jeans-size-xs">XS</label><input id="jeans-1-blue-jeans-size-s" name="jeans-1-blue-jeans-size" type="radio"/><label for="jeans-1-blue-jeans-size-s">S</label><input checked="checked" id="jeans-1-blue-jeans-size-m" name="jeans-1-blue-jeans-size" type="radio"/><label for="jeans-1-blue-jeans-size-m">M</label><input id="jeans-1-blue-jeans-size-l" name="jeans-1-blue-jeans-size" type="radio"/><label for="jeans-1-blue-jeans-size-l">L</label><input id="jeans-1-blue-jeans-size-xl" name="jeans-1-blue-jeans-size" type="radio"/><label for="jeans-1-blue-jeans-size-xl">XL</label></div></div></div></div><div class="product-detail" id="jeans-2-straight-fit-jeans"><div class="detail-box"><a class="close-detail" href="#jeans">×</a><img alt="Straight fit jeans" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfBnKnRmCa7p8UdDvez34lqV6O7kGHmE1V0UT4tN5w1g&amp;s=10"/><div class="detail-info"><h2>Straight Fit Jeans</h2><p>Straight Fit Jeans – stylish and comfortable wear.</p><p class="detail-price">₹1,399</p><h3>Select Size</h3><div class="size-options"><input id="jeans-2-straight-fit-jeans-size-xs" name="jeans-2-straight-fit-jeans-size" type="radio"/><label for="jeans-2-straight-fit-jeans-size-xs">XS</label><input id="jeans-2-straight-fit-jeans-size-s" name="jeans-2-straight-fit-jeans-size" type="radio"/><label for="jeans-2-straight-fit-jeans-size-s">S</label><input checked="checked" id="jeans-2-straight-fit-jeans-size-m" name="jeans-2-straight-fit-jeans-size" type="radio"/><label for="jeans-2-straight-fit-jeans-size-m">M</label><input id="jeans-2-straight-fit-jeans-size-l" name="jeans-2-straight-fit-jeans-size" type="radio"/><label for="jeans-2-straight-fit-jeans-size-l">L</label><input id="jeans-2-straight-fit-jeans-size-xl" name="jeans-2-straight-fit-jeans-size" type="radio"/><label for="jeans-2-straight-fit-jeans-size-xl">XL</label></div></div></div></div><div class="product-detail" id="jeans-3-classic-denim"><div class="detail-box"><a class="close-detail" href="#jeans">×</a><img alt="Denim jeans" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSsK5blvRYbPOxDteDC5cP-c6z7CdZhy_hq1jHyW5ROA&amp;s=10"/><div class="detail-info"><h2>Classic Denim</h2><p>Classic Denim – stylish and comfortable wear.</p><p class="detail-price">₹1,499</p><h3>Select Size</h3><div class="size-options"><input id="jeans-3-classic-denim-size-xs" name="jeans-3-classic-denim-size" type="radio"/><label for="jeans-3-classic-denim-size-xs">XS</label><input id="jeans-3-classic-denim-size-s" name="jeans-3-classic-denim-size" type="radio"/><label for="jeans-3-classic-denim-size-s">S</label><input checked="checked" id="jeans-3-classic-denim-size-m" name="jeans-3-classic-denim-size" type="radio"/><label for="jeans-3-classic-denim-size-m">M</label><input id="jeans-3-classic-denim-size-l" name="jeans-3-classic-denim-size" type="radio"/><label for="jeans-3-classic-denim-size-l">L</label><input id="jeans-3-classic-denim-size-xl" name="jeans-3-classic-denim-size" type="radio"/><label for="jeans-3-classic-denim-size-xl">XL</label></div></div></div></div><div class="product-detail" id="jeans-4-black-jeans"><div class="detail-box"><a class="close-detail" href="#jeans">×</a><img alt="Black jeans" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZnhzGJUcW8ovifFa62J1Qy4ls-gNkfIC9rayIkzlfCw&amp;s=10"/><div class="detail-info"><h2>Black Jeans</h2><p>Black Jeans – stylish and comfortable wear.</p><p class="detail-price">₹1,199</p><h3>Select Size</h3><div class="size-options"><input id="jeans-4-black-jeans-size-xs" name="jeans-4-black-jeans-size" type="radio"/><label for="jeans-4-black-jeans-size-xs">XS</label><input id="jeans-4-black-jeans-size-s" name="jeans-4-black-jeans-size" type="radio"/><label for="jeans-4-black-jeans-size-s">S</label><input checked="checked" id="jeans-4-black-jeans-size-m" name="jeans-4-black-jeans-size" type="radio"/><label for="jeans-4-black-jeans-size-m">M</label><input id="jeans-4-black-jeans-size-l" name="jeans-4-black-jeans-size" type="radio"/><label for="jeans-4-black-jeans-size-l">L</label><input id="jeans-4-black-jeans-size-xl" name="jeans-4-black-jeans-size" type="radio"/><label for="jeans-4-black-jeans-size-xl">XL</label></div></div></div></div><div class="product-detail" id="jeans-5-blue-jeans"><div class="detail-box"><a class="close-detail" href="#jeans">×</a><img alt="Blue jeans" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR__pqh286fs9djlckqA2Txo5I6OHYndbYo4Iky79jL8g&amp;s"/><div class="detail-info"><h2>Blue Jeans</h2><p>Blue Jeans – stylish and comfortable wear.</p><p class="detail-price">₹1,299</p><h3>Select Size</h3><div class="size-options"><input id="jeans-5-blue-jeans-size-xs" name="jeans-5-blue-jeans-size" type="radio"/><label for="jeans-5-blue-jeans-size-xs">XS</label><input id="jeans-5-blue-jeans-size-s" name="jeans-5-blue-jeans-size" type="radio"/><label for="jeans-5-blue-jeans-size-s">S</label><input checked="checked" id="jeans-5-blue-jeans-size-m" name="jeans-5-blue-jeans-size" type="radio"/><label for="jeans-5-blue-jeans-size-m">M</label><input id="jeans-5-blue-jeans-size-l" name="jeans-5-blue-jeans-size" type="radio"/><label for="jeans-5-blue-jeans-size-l">L</label><input id="jeans-5-blue-jeans-size-xl" name="jeans-5-blue-jeans-size" type="radio"/><label for="jeans-5-blue-jeans-size-xl">XL</label></div></div></div></div><div class="product-detail" id="jeans-6-wide-leg-jeans"><div class="detail-box"><a class="close-detail" href="#jeans">×</a><img alt="Straight fit jeans" src="https://offduty.in/cdn/shop/files/IMG_9275.png?v=1768303407"/><div class="detail-info"><h2>Wide leg jeans</h2><p>Wide leg jeans – stylish and comfortable wear.</p><p class="detail-price">₹1,399</p><h3>Select Size</h3><div class="size-options"><input id="jeans-6-wide-leg-jeans-size-xs" name="jeans-6-wide-leg-jeans-size" type="radio"/><label for="jeans-6-wide-leg-jeans-size-xs">XS</label><input id="jeans-6-wide-leg-jeans-size-s" name="jeans-6-wide-leg-jeans-size" type="radio"/><label for="jeans-6-wide-leg-jeans-size-s">S</label><input checked="checked" id="jeans-6-wide-leg-jeans-size-m" name="jeans-6-wide-leg-jeans-size" type="radio"/><label for="jeans-6-wide-leg-jeans-size-m">M</label><input id="jeans-6-wide-leg-jeans-size-l" name="jeans-6-wide-leg-jeans-size" type="radio"/><label for="jeans-6-wide-leg-jeans-size-l">L</label><input id="jeans-6-wide-leg-jeans-size-xl" name="jeans-6-wide-leg-jeans-size" type="radio"/><label for="jeans-6-wide-leg-jeans-size-xl">XL</label></div></div></div></div><div class="product-detail" id="jeans-7-baggy-denim"><div class="detail-box"><a class="close-detail" href="#jeans">×</a><img alt="Denim jeans" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGucWoFX8WWvbRm3OKn7r-YdHlIxhf_Km8mjJIVOrA5w&amp;s=10"/><div class="detail-info"><h2>Baggy Denim</h2><p>Baggy Denim – stylish and comfortable wear.</p><p class="detail-price">₹1,499</p><h3>Select Size</h3><div class="size-options"><input id="jeans-7-baggy-denim-size-xs" name="jeans-7-baggy-denim-size" type="radio"/><label for="jeans-7-baggy-denim-size-xs">XS</label><input id="jeans-7-baggy-denim-size-s" name="jeans-7-baggy-denim-size" type="radio"/><label for="jeans-7-baggy-denim-size-s">S</label><input checked="checked" id="jeans-7-baggy-denim-size-m" name="jeans-7-baggy-denim-size" type="radio"/><label for="jeans-7-baggy-denim-size-m">M</label><input id="jeans-7-baggy-denim-size-l" name="jeans-7-baggy-denim-size" type="radio"/><label for="jeans-7-baggy-denim-size-l">L</label><input id="jeans-7-baggy-denim-size-xl" name="jeans-7-baggy-denim-size" type="radio"/><label for="jeans-7-baggy-denim-size-xl">XL</label></div></div></div></div><div class="product-detail" id="jeans-8-black-jeans"><div class="detail-box"><a class="close-detail" href="#jeans">×</a><img alt="Black jeans" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS4PTKCjFau7Qs_MH0fu3TtCeAMGQwjw7I9BM8gpHIp6w&amp;s=10"/><div class="detail-info"><h2>Black Jeans</h2><p>Black Jeans – stylish and comfortable wear.</p><p class="detail-price">₹1,199</p><h3>Select Size</h3><div class="size-options"><input id="jeans-8-black-jeans-size-xs" name="jeans-8-black-jeans-size" type="radio"/><label for="jeans-8-black-jeans-size-xs">XS</label><input id="jeans-8-black-jeans-size-s" name="jeans-8-black-jeans-size" type="radio"/><label for="jeans-8-black-jeans-size-s">S</label><input checked="checked" id="jeans-8-black-jeans-size-m" name="jeans-8-black-jeans-size" type="radio"/><label for="jeans-8-black-jeans-size-m">M</label><input id="jeans-8-black-jeans-size-l" name="jeans-8-black-jeans-size" type="radio"/><label for="jeans-8-black-jeans-size-l">L</label><input id="jeans-8-black-jeans-size-xl" name="jeans-8-black-jeans-size" type="radio"/><label for="jeans-8-black-jeans-size-xl">XL</label></div></div></div></div><div class="product-detail" id="jeans-9-straight-fit-jeans"><div class="detail-box"><a class="close-detail" href="#jeans">×</a><img alt="Straight fit jeans" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwi1It_ByrkOewK71rZxoUjKl_pQlDfOaRt9tLATCR2g&amp;s=10"/><div class="detail-info"><h2>Straight Fit Jeans</h2><p>Straight Fit Jeans – stylish and comfortable wear.</p><p class="detail-price">₹1,399</p><h3>Select Size</h3><div class="size-options"><input id="jeans-9-straight-fit-jeans-size-xs" name="jeans-9-straight-fit-jeans-size" type="radio"/><label for="jeans-9-straight-fit-jeans-size-xs">XS</label><input id="jeans-9-straight-fit-jeans-size-s" name="jeans-9-straight-fit-jeans-size" type="radio"/><label for="jeans-9-straight-fit-jeans-size-s">S</label><input checked="checked" id="jeans-9-straight-fit-jeans-size-m" name="jeans-9-straight-fit-jeans-size" type="radio"/><label for="jeans-9-straight-fit-jeans-size-m">M</label><input id="jeans-9-straight-fit-jeans-size-l" name="jeans-9-straight-fit-jeans-size" type="radio"/><label for="jeans-9-straight-fit-jeans-size-l">L</label><input id="jeans-9-straight-fit-jeans-size-xl" name="jeans-9-straight-fit-jeans-size" type="radio"/><label for="jeans-9-straight-fit-jeans-size-xl">XL</label></div></div></div></div><div class="product-detail" id="jeans-10-classic-denim"><div class="detail-box"><a class="close-detail" href="#jeans">×</a><img alt="Denim jeans" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRE07KGf6Ly-vIN00gXV5yjWJhNEZ9Y5VvxP4oUMLxW9w&amp;s=10"/><div class="detail-info"><h2>Classic Denim</h2><p>Classic Denim – stylish and comfortable wear.</p><p class="detail-price">₹1,499</p><h3>Select Size</h3><div class="size-options"><input id="jeans-10-classic-denim-size-xs" name="jeans-10-classic-denim-size" type="radio"/><label for="jeans-10-classic-denim-size-xs">XS</label><input id="jeans-10-classic-denim-size-s" name="jeans-10-classic-denim-size" type="radio"/><label for="jeans-10-classic-denim-size-s">S</label><input checked="checked" id="jeans-10-classic-denim-size-m" name="jeans-10-classic-denim-size" type="radio"/><label for="jeans-10-classic-denim-size-m">M</label><input id="jeans-10-classic-denim-size-l" name="jeans-10-classic-denim-size" type="radio"/><label for="jeans-10-classic-denim-size-l">L</label><input id="jeans-10-classic-denim-size-xl" name="jeans-10-classic-denim-size" type="radio"/><label for="jeans-10-classic-denim-size-xl">XL</label></div></div></div></div><div class="product-detail" id="jeans-11-black-jeans"><div class="detail-box"><a class="close-detail" href="#jeans">×</a><img alt="Black jeans" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTq6m6E7E9VhQAA9StyZD19-zOch9WxVt-i8mq10CgtTg&amp;s=10"/><div class="detail-info"><h2>Black Jeans</h2><p>Black Jeans – stylish and comfortable wear.</p><p class="detail-price">₹1,199</p><h3>Select Size</h3><div class="size-options"><input id="jeans-11-black-jeans-size-xs" name="jeans-11-black-jeans-size" type="radio"/><label for="jeans-11-black-jeans-size-xs">XS</label><input id="jeans-11-black-jeans-size-s" name="jeans-11-black-jeans-size" type="radio"/><label for="jeans-11-black-jeans-size-s">S</label><input checked="checked" id="jeans-11-black-jeans-size-m" name="jeans-11-black-jeans-size" type="radio"/><label for="jeans-11-black-jeans-size-m">M</label><input id="jeans-11-black-jeans-size-l" name="jeans-11-black-jeans-size" type="radio"/><label for="jeans-11-black-jeans-size-l">L</label><input id="jeans-11-black-jeans-size-xl" name="jeans-11-black-jeans-size" type="radio"/><label for="jeans-11-black-jeans-size-xl">XL</label></div></div></div></div><a class="back" href="womens-collection.html">← Back to Women's Collection</a>
+</section>
+<section class="collection-group" id="shirts">
+
+    <h2>Women's <span>Shirts Collection</span></h2>
+
+    <div class="products">
+
+        <!-- Shirt 1 -->
+        <a class="product-link" href="#shirts-1">
+            <article class="product">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPTawbqdWKWnb6uXAsrNINrNuU3u5FrqvmfXN_fy2WOQ&s=10" alt="White Shirt">
+                <div class="info">
+                    <h3>Classic White Shirt</h3>
+                    <p class="price">₹799</p>
+                </div>
+            </article>
+        </a>
+
+        <!-- Shirt 2 -->
+        <a class="product-link" href="#shirts-2">
+            <article class="product">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRlSe_34E9YgDje2br-cP__8rgV0OTdCN2D7TiSa2feDA&s=10" alt="Striped Shirt">
+                <div class="info">
+                    <h3>Striped Shirt</h3>
+                    <p class="price">₹999</p>
+                </div>
+            </article>
+        </a>
+
+        <!-- Shirt 3 -->
+        <a class="product-link" href="#shirts-3">
+            <article class="product">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWfhvm-NZhgIYT-8DH6KOLfkAgRlXEvakwm9OOZ7fMrQ&s=10" alt="Fashion Shirt">
+                <div class="info">
+                    <h3>Fashion Shirt</h3>
+                    <p class="price">₹849</p>
+                </div>
+            </article>
+        </a>
+
+        <!-- Shirt 4 -->
+        <a class="product-link" href="#shirts-4">
+            <article class="product">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRV-iVgguB9qab6BOXZpl-DbOsM9KwJ4mdXlbo04kJE9Q&s=10" alt="Classic White Shirt">
+                <div class="info">
+                    <h3>Classic White Shirt</h3>
+                    <p class="price">₹799</p>
+                </div>
+            </article>
+        </a>
+
+        <!-- Shirt 5 -->
+        <a class="product-link" href="#shirts-5">
+            <article class="product">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5gGaGGzvzsDdupxotX0378SqaOt78rW_T4qwk2VfGrA&s=10" alt="Striped Shirt">
+                <div class="info">
+                    <h3>Striped Shirt</h3>
+                    <p class="price">₹999</p>
+                </div>
+            </article>
+        </a>
+
+        <!-- Shirt 6 -->
+        <a class="product-link" href="#shirts-6">
+            <article class="product">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqLQMmzmDcHSZiFlzh-2Hs0CgrDjuTbq7sCgBVbwiPlg&s=10" alt="Fashion Shirt">
+                <div class="info">
+                    <h3>Fashion Shirt</h3>
+                    <p class="price">₹849</p>
+                </div>
+            </article>
+        </a>
+
+        <!-- Shirt 7 -->
+        <a class="product-link" href="#shirts-7">
+            <article class="product">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJz0qXj7aPuGjoD0GbGa9x7gV028p3IPz0IW27aIctVQ&s" alt="Classic Black Shirt">
+                <div class="info">
+                    <h3>Classic Black Shirt</h3>
+                    <p class="price">₹799</p>
+                </div>
+            </article>
+        </a>
+
+        <!-- Shirt 8 -->
+        <a class="product-link" href="#shirts-8">
+            <article class="product">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0kFDSGDFrb1BIB7JZuWLOfeNAKrdQCSKjD0IQ3UE3XQ&s=10" alt="Striped Shirt">
+                <div class="info">
+                    <h3>Striped Shirt</h3>
+                    <p class="price">₹999</p>
+                </div>
+            </article>
+        </a>
+
+        <!-- Shirt 9 -->
+        <a class="product-link" href="#shirts-9">
+            <article class="product">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQh7nuoZtDiH55Ln6BHeqC6WIDeMufVH8Exbx9xWkHquA&s=10" alt="Fashion Shirt">
+                <div class="info">
+                    <h3>Fashion Shirt</h3>
+                    <p class="price">₹849</p>
+                </div>
+            </article>
+        </a>
+
+    </div>
+
+    <!-- Shirt 1 Details -->
+    <div class="product-detail" id="shirts-1">
+        <div class="detail-box">
+            <a class="close-detail" href="#shirts">&times;</a>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPTawbqdWKWnb6uXAsrNINrNuU3u5FrqvmfXN_fy2WOQ&s=10" alt="White Shirt">
+            <div class="detail-info">
+                <h2>Classic White Shirt</h2>
+                <p>Classic White Shirt – stylish and comfortable wear.</p>
+                <p class="detail-price">₹799</p>
+                <h3>Select Size</h3>
+                <div class="size-options">
+                    <input type="radio" name="shirt1" id="s1-xs"><label for="s1-xs">XS</label>
+                    <input type="radio" name="shirt1" id="s1-s"><label for="s1-s">S</label>
+                    <input type="radio" name="shirt1" id="s1-m"><label for="s1-m">M</label>
+                    <input type="radio" name="shirt1" id="s1-l"><label for="s1-l">L</label>
+                    <input type="radio" name="shirt1" id="s1-xl"><label for="s1-xl">XL</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shirt 2 Details -->
+    <div class="product-detail" id="shirts-2">
+        <div class="detail-box">
+            <a class="close-detail" href="#shirts">&times;</a>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRlSe_34E9YgDje2br-cP__8rgV0OTdCN2D7TiSa2feDA&s=10" alt="Striped Shirt">
+            <div class="detail-info">
+                <h2>Striped Shirt</h2>
+                <p>Striped Shirt – stylish and comfortable wear.</p>
+                <p class="detail-price">₹999</p>
+                <h3>Select Size</h3>
+                <div class="size-options">
+                    <input type="radio" name="shirt2" id="s2-xs"><label for="s2-xs">XS</label>
+                    <input type="radio" name="shirt2" id="s2-s"><label for="s2-s">S</label>
+                    <input type="radio" name="shirt2" id="s2-m"><label for="s2-m">M</label>
+                    <input type="radio" name="shirt2" id="s2-l"><label for="s2-l">L</label>
+                    <input type="radio" name="shirt2" id="s2-xl"><label for="s2-xl">XL</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shirt 3 Details -->
+    <div class="product-detail" id="shirts-3">
+        <div class="detail-box">
+            <a class="close-detail" href="#shirts">&times;</a>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWfhvm-NZhgIYT-8DH6KOLfkAgRlXEvakwm9OOZ7fMrQ&s=10" alt="Fashion Shirt">
+            <div class="detail-info">
+                <h2>Fashion Shirt</h2>
+                <p>Fashion Shirt – stylish and comfortable wear.</p>
+                <p class="detail-price">₹849</p>
+                <h3>Select Size</h3>
+                <div class="size-options">
+                    <input type="radio" name="shirt3" id="s3-xs"><label for="s3-xs">XS</label>
+                    <input type="radio" name="shirt3" id="s3-s"><label for="s3-s">S</label>
+                    <input type="radio" name="shirt3" id="s3-m"><label for="s3-m">M</label>
+                    <input type="radio" name="shirt3" id="s3-l"><label for="s3-l">L</label>
+                    <input type="radio" name="shirt3" id="s3-xl"><label for="s3-xl">XL</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shirt 4 Details -->
+    <div class="product-detail" id="shirts-4">
+        <div class="detail-box">
+            <a class="close-detail" href="#shirts">&times;</a>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRV-iVgguB9qab6BOXZpl-DbOsM9KwJ4mdXlbo04kJE9Q&s=10" alt="Classic White Shirt">
+            <div class="detail-info">
+                <h2>Classic White Shirt</h2>
+                <p>Classic White Shirt – stylish and comfortable wear.</p>
+                <p class="detail-price">₹799</p>
+                <h3>Select Size</h3>
+                <div class="size-options">
+                    <input type="radio" name="shirt4" id="s4-xs"><label for="s4-xs">XS</label>
+                    <input type="radio" name="shirt4" id="s4-s"><label for="s4-s">S</label>
+                    <input type="radio" name="shirt4" id="s4-m"><label for="s4-m">M</label>
+                    <input type="radio" name="shirt4" id="s4-l"><label for="s4-l">L</label>
+                    <input type="radio" name="shirt4" id="s4-xl"><label for="s4-xl">XL</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shirt 5 Details -->
+    <div class="product-detail" id="shirts-5">
+        <div class="detail-box">
+            <a class="close-detail" href="#shirts">&times;</a>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5gGaGGzvzsDdupxotX0378SqaOt78rW_T4qwk2VfGrA&s=10" alt="Striped Shirt">
+            <div class="detail-info">
+                <h2>Striped Shirt</h2>
+                <p>Striped Shirt – stylish and comfortable wear.</p>
+                <p class="detail-price">₹999</p>
+                <h3>Select Size</h3>
+                <div class="size-options">
+                    <input type="radio" name="shirt5" id="s5-xs"><label for="s5-xs">XS</label>
+                    <input type="radio" name="shirt5" id="s5-s"><label for="s5-s">S</label>
+                    <input type="radio" name="shirt5" id="s5-m"><label for="s5-m">M</label>
+                    <input type="radio" name="shirt5" id="s5-l"><label for="s5-l">L</label>
+                    <input type="radio" name="shirt5" id="s5-xl"><label for="s5-xl">XL</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shirt 6 Details -->
+    <div class="product-detail" id="shirts-6">
+        <div class="detail-box">
+            <a class="close-detail" href="#shirts">&times;</a>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqLQMmzmDcHSZiFlzh-2Hs0CgrDjuTbq7sCgBVbwiPlg&s=10" alt="Fashion Shirt">
+            <div class="detail-info">
+                <h2>Fashion Shirt</h2>
+                <p>Fashion Shirt – stylish and comfortable wear.</p>
+                <p class="detail-price">₹849</p>
+                <h3>Select Size</h3>
+                <div class="size-options">
+                    <input type="radio" name="shirt6" id="s6-xs"><label for="s6-xs">XS</label>
+                    <input type="radio" name="shirt6" id="s6-s"><label for="s6-s">S</label>
+                    <input type="radio" name="shirt6" id="s6-m"><label for="s6-m">M</label>
+                    <input type="radio" name="shirt6" id="s6-l"><label for="s6-l">L</label>
+                    <input type="radio" name="shirt6" id="s6-xl"><label for="s6-xl">XL</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shirt 7 Details -->
+    <div class="product-detail" id="shirts-7">
+        <div class="detail-box">
+            <a class="close-detail" href="#shirts">&times;</a>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJz0qXj7aPuGjoD0GbGa9x7gV028p3IPz0IW27aIctVQ&s" alt="Classic Black Shirt">
+            <div class="detail-info">
+                <h2>Classic Black Shirt</h2>
+                <p>Classic Black Shirt – stylish and comfortable wear.</p>
+                <p class="detail-price">₹799</p>
+                <h3>Select Size</h3>
+                <div class="size-options">
+                    <input type="radio" name="shirt7" id="s7-xs"><label for="s7-xs">XS</label>
+                    <input type="radio" name="shirt7" id="s7-s"><label for="s7-s">S</label>
+                    <input type="radio" name="shirt7" id="s7-m"><label for="s7-m">M</label>
+                    <input type="radio" name="shirt7" id="s7-l"><label for="s7-l">L</label>
+                    <input type="radio" name="shirt7" id="s7-xl"><label for="s7-xl">XL</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shirt 8 Details -->
+    <div class="product-detail" id="shirts-8">
+        <div class="detail-box">
+            <a class="close-detail" href="#shirts">&times;</a>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0kFDSGDFrb1BIB7JZuWLOfeNAKrdQCSKjD0IQ3UE3XQ&s=10" alt="Striped Shirt">
+            <div class="detail-info">
+                <h2>Striped Shirt</h2>
+                <p>Striped Shirt – stylish and comfortable wear.</p>
+                <p class="detail-price">₹999</p>
+                <h3>Select Size</h3>
+                <div class="size-options">
+                    <input type="radio" name="shirt8" id="s8-xs"><label for="s8-xs">XS</label>
+                    <input type="radio" name="shirt8" id="s8-s"><label for="s8-s">S</label>
+                    <input type="radio" name="shirt8" id="s8-m"><label for="s8-m">M</label>
+                    <input type="radio" name="shirt8" id="s8-l"><label for="s8-l">L</label>
+                    <input type="radio" name="shirt8" id="s8-xl"><label for="s8-xl">XL</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shirt 9 Details -->
+    <div class="product-detail" id="shirts-9">
+        <div class="detail-box">
+            <a class="close-detail" href="#shirts">&times;</a>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQh7nuoZtDiH55Ln6BHeqC6WIDeMufVH8Exbx9xWkHquA&s=10" alt="Fashion Shirt">
+            <div class="detail-info">
+                <h2>Fashion Shirt</h2>
+                <p>Fashion Shirt – stylish and comfortable wear.</p>
+                <p class="detail-price">₹849</p>
+                <h3>Select Size</h3>
+                <div class="size-options">
+                    <input type="radio" name="shirt9" id="s9-xs"><label for="s9-xs">XS</label>
+                    <input type="radio" name="shirt9" id="s9-s"><label for="s9-s">S</label>
+                    <input type="radio" name="shirt9" id="s9-m"><label for="s9-m">M</label>
+                    <input type="radio" name="shirt9" id="s9-l"><label for="s9-l">L</label>
+                    <input type="radio" name="shirt9" id="s9-xl"><label for="s9-xl">XL</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a class="back" href="womens-collection.html">
+        ← Back to Women's Collection
+    </a>
+
+</section>
+</main>
+</body>
+</html>

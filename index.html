@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Style Studio | Fashion Store</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100%;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            width: 100%;
+            min-height: 72px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            padding: 12px 4%;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+            gap: 20px;
+        }
+
+        /* LOGO */
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #222;
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: #e83f68;
+        }
+
+        /* NAVIGATION */
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            flex: 1;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #222;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #e83f68;
+        }
+
+        
+        /* LOGIN AND REGISTER */
+        .buttons {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .register-btn {
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: 0.3s;
+            color: white;
+            background: #e83f68;
+            border: 1px solid #e83f68;
+        }
+
+        .register-btn:hover {
+            background: #d52f58;
+        }
+
+        /* CART */
+        .cart-btn {
+            position: relative;
+            text-decoration: none;
+            color: #333;
+            font-size: 21px;
+            margin-left: 5px;
+        }
+
+        .cart-btn span {
+            position: absolute;
+            top: -8px;
+            right: -9px;
+            width: 17px;
+            height: 17px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #e83f68;
+            color: white;
+            font-size: 10px;
+        }
+
+        /* HOME */
+        .home {
+            width: 100%;
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background-image: url("https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=2000&q=90");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .dark-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.48);
+        }
+
+        .home-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        .home-content h1 {
+            font-size: 62px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+
+        .home-content p {
+            font-size: 20px;
+            color: #f5f5f5;
+            margin-bottom: 28px;
+        }
+
+        .shop-btn {
+            display: inline-block;
+            text-decoration: none;
+            background: #e83f68;
+            color: white;
+            padding: 13px 28px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .shop-btn:hover {
+            background: #d52f58;
+            transform: translateY(-2px);
+        }
+
+        /* TABLET AND MOBILE */
+        @media screen and (max-width: 1050px) {
+            .navbar {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 14px;
+            }
+
+            .search-box {
+                width: 220px;
+            }
+
+            .home-content h1 {
+                font-size: 50px;
+            }
+        }
+
+        @media screen and (max-width: 600px) {
+            .navbar {
+                position: relative;
+                padding: 15px;
+                gap: 12px;
+            }
+
+            .logo {
+                width: 100%;
+                text-align: center;
+            }
+
+            nav {
+                width: 100%;
+                flex: none;
+                gap: 12px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .search-box {
+                width: 100%;
+                max-width: 350px;
+            }
+
+            .buttons {
+                justify-content: center;
+            }
+
+            .home {
+                min-height: 80vh;
+            }
+
+            .home-content {
+                margin-top: 0;
+            }
+
+            .home-content h1 {
+                font-size: 36px;
+            }
+
+            .home-content p {
+                font-size: 16px;
+                line-height: 1.5;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <div class="logo">
+            <span>Style</span> Studio
+        </div>
+
+        <nav>
+            <a href="index.html" class="active">Home</a>
+            <a href="about.html">About</a>
+            <a href="collection.html">Collection</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <!-- SEARCH -->
+        <form action="collection.html" method="get" class="search-box">
+        </form>
+
+        <!-- BUTTONS -->
+        <div class="buttons">
+
+            <a href="register.html" class="register-btn">Register</a>
+
+            <a href="Login.html" class="register-btn">Login</a>
+
+        </div>
+
+    </header>
+
+    <!-- HOME PAGE -->
+    <section class="home">
+
+        <div class="dark-overlay"></div>
+
+        <div class="home-content">
+            <h1>STYLE STUDIO</h1>
+
+            <p>Discover Your Style. Wear Your Confidence.</p>
+
+            <a href="collection.html" class="shop-btn">
+                SHOP NOW
+            </a>
+        </div>
+
+    </section>
+
+</body>
+</html>

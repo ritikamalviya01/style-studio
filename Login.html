@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Style Studio - Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: white;
+            color: #222;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: white;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px #ddd;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #ed376c;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #222;
+            font-weight: bold;
+        }
+
+        .nav-links a:hover {
+            color: #ed376c;
+        }
+
+        /* Login and Register Buttons */
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-buttons a {
+            background: #ed376c;
+            color: white;
+            padding: 11px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .nav-buttons a:hover {
+            background: #d92359;
+        }
+
+        /* Login Section */
+        .login-container {
+            min-height: 85vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+        }
+
+        .login-box {
+            background: white;
+            width: 400px;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 3px 18px #f3c2d1;
+            text-align: center;
+        }
+
+        .login-box h2 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .login-box h2 span {
+            color: #ed376c;
+        }
+
+        .login-box p {
+            color: gray;
+            margin-bottom: 25px;
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .login-box input:focus {
+            outline: none;
+            border-color: #ed376c;
+        }
+
+        .login-box button {
+            width: 100%;
+            padding: 14px;
+            background: #ed376c;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .login-box button:hover {
+            background: #d92359;
+        }
+
+        .signup {
+            margin-top: 22px;
+            font-size: 14px;
+        }
+
+        .signup a {
+            color: #ed376c;
+            text-decoration: none;
+        }
+
+        /* Mobile Responsive */
+        @media(max-width: 768px) {
+            .navbar {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .nav-buttons {
+                margin-left: auto;
+            }
+
+            .login-box {
+                width: 100%;
+                max-width: 400px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+
+        <div class="logo">
+            <span>Style</span> Studio
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="collection.html">Collection</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+        </div>
+
+    </nav>
+
+    <!-- Login Form -->
+    <div class="login-container">
+
+        <div class="login-box">
+
+            <h2>Login <span>Here</span></h2>
+
+            <p>Welcome Back to Style Studio!</p>
+
+            <form>
+
+                <input type="email"
+                placeholder="Enter Your Email" required>
+
+                <input type="password"
+                placeholder="Enter Your Password" required>
+
+                <button type="button">Login</button>
+
+                <div class="signup">
+                    Don't have an account?
+                    <a href="register.html">Register Now</a>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

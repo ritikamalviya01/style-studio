@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Style Studio | Registration</title>
+
+    <style>
+
+        /* ================= RESET ================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f8f8f8;
+            color: #222;
+        }
+
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            width: 100%;
+            min-height: 72px;
+            display: flex;
+            align-items: center;
+            padding: 12px 4%;
+            background: #ffffff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
+            gap: 20px;
+        }
+
+
+        /* ================= LOGO ================= */
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #222;
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: #e83f68;
+        }
+
+
+        /* ================= NAVIGATION ================= */
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            flex: 1;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #222;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #e83f68;
+        }
+
+
+        /* ================= SEARCH ================= */
+
+        .search-box {
+            width: 180px;
+            height: 34px;
+            display: flex;
+            background: #f5f5f5;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .search-box input {
+            width: 100%;
+            border: none;
+            outline: none;
+            background: transparent;
+            padding: 0 10px;
+            font-size: 12px;
+        }
+
+        .search-box button {
+            border: none;
+            background: #e83f68;
+            color: white;
+            padding: 0 10px;
+            cursor: pointer;
+        }
+
+
+        /* ================= BUTTONS ================= */
+
+        .buttons {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .login-btn,
+        .register-btn {
+            text-decoration: none;
+            padding: 8px 13px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            color: white;
+            background: #e83f68;
+            border: 1px solid #e83f68;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover,
+        .register-btn:hover {
+            background: #d52f58;
+        }
+
+
+        /* ================= CART ================= */
+
+        .cart-btn {
+            position: relative;
+            text-decoration: none;
+            color: #333;
+            font-size: 21px;
+            margin-left: 5px;
+        }
+
+        .cart-btn span {
+            position: absolute;
+            top: -8px;
+            right: -9px;
+            width: 17px;
+            height: 17px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #e83f68;
+            color: white;
+            font-size: 10px;
+        }
+
+
+        /* ================= REGISTER AREA ================= */
+
+        .register-section {
+            min-height: calc(100vh - 72px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 20px;
+        }
+
+
+        /* ================= REGISTER BOX ================= */
+
+        .register-box {
+            width: 100%;
+            max-width: 500px;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.10);
+        }
+
+
+        /* ================= TITLE ================= */
+
+        .register-box h1 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .register-box h1 span {
+            color: #e83f68;
+        }
+
+        .register-box .subtitle {
+            text-align: center;
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+
+        /* ================= FORM ================= */
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            height: 45px;
+            padding: 0 13px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .form-group input:focus {
+            border-color: #e83f68;
+        }
+
+
+        /* ================= REGISTER BUTTON ================= */
+
+        .register-submit {
+            width: 100%;
+            height: 45px;
+            border: none;
+            border-radius: 5px;
+            background: #e83f68;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        .register-submit:hover {
+            background: #d52f58;
+        }
+
+
+        /* ================= LOGIN LINK ================= */
+
+        .login-text {
+            text-align: center;
+            margin-top: 22px;
+            color: #777;
+            font-size: 14px;
+        }
+
+        .login-text a {
+            text-decoration: none;
+            color: #e83f68;
+            font-weight: bold;
+        }
+
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        footer span {
+            color: #e83f68;
+        }
+
+
+        /* ================= RESPONSIVE ================= */
+
+        @media screen and (max-width: 1000px) {
+
+            .navbar {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .search-box {
+                width: 200px;
+            }
+        }
+
+
+        @media screen and (max-width: 600px) {
+
+            .navbar {
+                padding: 15px;
+            }
+
+            .logo {
+                width: 100%;
+                text-align: center;
+            }
+
+            nav {
+                width: 100%;
+                flex: none;
+                justify-content: center;
+                gap: 10px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .search-box {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .buttons {
+                justify-content: center;
+            }
+
+            .register-box {
+                padding: 25px 20px;
+            }
+
+            .register-box h1 {
+                font-size: 30px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+
+        <!-- LOGO -->
+
+        <div class="logo">
+            <span>Style</span> Studio
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <nav>
+
+            <a href="index.html">Home</a>
+
+            <a href="about.html">About</a>
+
+            <a href="collection.html">Collection</a>
+
+            <a href="contact.html">Contact</a>
+
+        </nav>
+
+
+        <!-- BUTTONS -->
+
+        <div class="buttons">
+
+            <a href="register.html" class="register-btn">
+                Register
+            </a>
+
+            <a href="login.html" class="login-btn">
+                Login
+            </a>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- ================= REGISTRATION ================= -->
+
+    <section class="register-section">
+
+        <div class="register-box">
+
+            <h1>
+                Create
+                <span>Account</span>
+            </h1>
+
+            <p class="subtitle">
+                Join Style Studio and discover your style.
+            </p>
+
+
+            <form>
+
+                <!-- NAME -->
+
+                <div class="form-group">
+
+                    <label for="name">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your full name"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- PHONE -->
+
+                <div class="form-group">
+
+                    <label for="phone">
+                        Phone Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="Enter your 10 digit phone number"
+                        maxlength="10"
+                        pattern="[0-9]{10}"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create your password"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- CONFIRM PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="confirm-password">
+                        Confirm Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="confirm-password"
+                        name="confirm-password"
+                        placeholder="Confirm your password"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- REGISTER -->
+
+                <button
+                    type="submit"
+                    class="register-submit">
+
+                    Create Account
+
+                </button>
+
+            </form>
+
+
+            <!-- LOGIN LINK -->
+
+            <div class="login-text">
+
+                Already have an account?
+
+                <a href="login.html">
+                    Login Now
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+</body>
+
+</html>
